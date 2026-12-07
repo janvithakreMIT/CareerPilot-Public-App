@@ -1,0 +1,752 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CareerPilot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#05060f; --panel:rgba(16,20,42,.62); --panel2:rgba(255,255,255,.035);
+  --line:rgba(130,150,255,.16); --text:#e8ecff; --mute:#8a93c4;
+  --cyan:#22e4ff; --violet:#8b5cf6; --pink:#ff4ecd; --green:#3dffa6; --amber:#ffc857; --red:#ff5d73;
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{color-scheme:dark}
+body{
+  background:var(--bg); color:var(--text); font-family:'Space Grotesk',system-ui,sans-serif;
+  min-height:100vh; overflow-x:hidden; line-height:1.45;
+}
+body::before{ /* aurora */
+  content:""; position:fixed; inset:-20%; z-index:-2;
+  background:
+    radial-gradient(40% 35% at 15% 10%, rgba(139,92,246,.28), transparent 60%),
+    radial-gradient(35% 30% at 85% 20%, rgba(34,228,255,.20), transparent 60%),
+    radial-gradient(40% 40% at 60% 95%, rgba(255,78,205,.16), transparent 60%);
+  animation:drift 22s ease-in-out infinite alternate;
+}
+body::after{ /* grid */
+  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:56px 56px; opacity:.25;
+  mask-image:radial-gradient(ellipse at 50% 20%,#000 20%,transparent 75%);
+}
+@keyframes drift{to{transform:translate3d(3%,2%,0) scale(1.08)}}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+.wrap{max-width:1320px;margin:0 auto;padding:20px 20px 60px}
+
+/* top bar */
+header{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.logo{display:flex;align-items:center;gap:12px;font-weight:700;font-size:21px;letter-spacing:.5px}
+.logo i{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--cyan),var(--violet));box-shadow:0 0 24px rgba(34,228,255,.45);font-style:normal;color:#04050c}
+.logo small{display:block;font-weight:400;font-size:11px;color:var(--mute);letter-spacing:2px;text-transform:uppercase}
+.spacer{flex:1}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);
+  background:var(--panel);backdrop-filter:blur(14px);font-size:12.5px;color:var(--mute)}
+.pill b{color:var(--text);font-weight:600}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(61,255,166,.7);animation:pulse 1.8s infinite}
+.dot.demo{background:var(--amber);animation-name:pulseA}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(61,255,166,0)}100%{box-shadow:0 0 0 0 rgba(61,255,166,0)}}
+@keyframes pulseA{70%{box-shadow:0 0 0 9px rgba(255,200,87,0)}100%{box-shadow:0 0 0 0 rgba(255,200,87,0)}}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);transition:.2s}
+.btn:hover{border-color:var(--cyan);box-shadow:0 0 18px rgba(34,228,255,.25);transform:translateY(-1px)}
+.btn:focus-visible,.chip:focus-visible,.tab:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+
+/* glass panels */
+.glass{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);backdrop-filter:blur(18px);
+  box-shadow:0 10px 40px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.05);position:relative}
+.glass h3{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--mute);font-weight:500;margin-bottom:14px;
+  display:flex;align-items:center;gap:8px}
+.glass h3::before{content:"";width:6px;height:6px;border-radius:2px;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+
+/* layout */
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;margin-bottom:18px}
+.main{display:grid;grid-template-columns:1.6fr 1fr;gap:18px}
+@media(max-width:1000px){.hero,.main{grid-template-columns:1fr}}
+
+/* hero left */
+.hero-l{padding:28px;display:flex;flex-direction:column;gap:22px;overflow:hidden}
+.hero-l h1{font-size:clamp(28px,4vw,44px);line-height:1.08;font-weight:700;letter-spacing:-.5px}
+.grad{background:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-l p{color:var(--mute);max-width:52ch}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:620px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{padding:14px;border-radius:14px;background:var(--panel2);border:1px solid var(--line)}
+.kpi .n{font-size:30px;font-weight:700;letter-spacing:-1px}
+.kpi .l{font-size:11px;color:var(--mute);letter-spacing:1.4px;text-transform:uppercase}
+.kpi.c1 .n{color:var(--cyan)}.kpi.c2 .n{color:var(--green)}.kpi.c3 .n{color:var(--violet)}.kpi.c4 .n{color:var(--pink)}
+
+/* radar */
+.hero-r{padding:20px;display:flex;flex-direction:column;align-items:center}
+.radar{position:relative;width:min(100%,380px);aspect-ratio:1;margin:4px auto 0}
+.radar svg{position:absolute;inset:0;width:100%;height:100%}
+.sweep{position:absolute;inset:3%;border-radius:50%;
+  background:conic-gradient(from 0deg,rgba(34,228,255,0) 0deg,rgba(34,228,255,0) 280deg,rgba(34,228,255,.38) 360deg);
+  animation:spin 4.5s linear infinite;mask-image:radial-gradient(circle,#000 62%,transparent 63%)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.blip{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;cursor:pointer;border:0;
+  background:var(--c);box-shadow:0 0 12px var(--c);animation:ping 3s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes ping{50%{transform:scale(1.6);opacity:.65}}
+.blip:hover{transform:scale(2)!important}
+.radar-legend{display:flex;gap:16px;font-size:12px;color:var(--mute);margin-top:10px;flex-wrap:wrap;justify-content:center}
+.radar-legend span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:var(--c)}
+
+/* feed */
+.panel{padding:20px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab,.chip{padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);font-size:12.5px;color:var(--mute);transition:.2s}
+.tab[aria-selected=true],.chip[aria-pressed=true]{color:#04050c;background:linear-gradient(135deg,var(--cyan),var(--violet));border-color:transparent;font-weight:600}
+.tab span{opacity:.75;margin-left:5px}
+.search{flex:1;min-width:160px;display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel2)}
+.search input{all:unset;flex:1;font-size:13.5px;color:var(--text)}
+.search kbd{font-size:11px;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+.range{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--mute)}
+input[type=range]{accent-color:var(--cyan);width:130px}
+.feed{display:flex;flex-direction:column;gap:10px;max-height:760px;overflow:auto;padding-right:4px}
+.feed::-webkit-scrollbar{width:6px}.feed::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
+.card{display:grid;grid-template-columns:62px 1fr auto;gap:14px;align-items:center;padding:14px;border-radius:16px;
+  background:var(--panel2);border:1px solid var(--line);transition:.25s;animation:rise .5s both}
+.card:hover{transform:translateY(-2px);border-color:rgba(34,228,255,.5);box-shadow:0 8px 30px rgba(34,228,255,.12)}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+@media(max-width:620px){.card{grid-template-columns:54px 1fr}.acts{grid-column:1/-1;justify-content:flex-start!important}}
+.ring{position:relative;width:58px;height:58px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:5;stroke-linecap:round}
+.ring .bg{stroke:rgba(255,255,255,.08)}
+.ring .fg{transition:stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:15px}
+.t{font-weight:600;font-size:15.5px;overflow-wrap:anywhere}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;font-size:12px;color:var(--mute);align-items:center}
+.tag{padding:2px 9px;border-radius:999px;border:1px solid var(--line);font-size:11px}
+.tag.new{color:var(--green);border-color:rgba(61,255,166,.4);background:rgba(61,255,166,.08)}
+.tag.src{color:var(--cyan)}
+.acts{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.acts .btn{padding:6px 11px;font-size:12.5px}
+.btn.go{background:linear-gradient(135deg,rgba(34,228,255,.2),rgba(139,92,246,.25));border-color:rgba(34,228,255,.45)}
+.empty{padding:40px 10px;text-align:center;color:var(--mute)}
+
+/* side */
+.side{display:flex;flex-direction:column;gap:18px}
+.stages{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.stage{padding:12px 6px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);text-align:center}
+.stage .n{font-size:24px;font-weight:700}.stage .l{font-size:10.5px;color:var(--mute);letter-spacing:1.2px;text-transform:uppercase}
+.bars{display:flex;flex-direction:column;gap:9px}
+.bar{display:grid;grid-template-columns:62px 1fr 28px;gap:10px;align-items:center;font-size:12px;color:var(--mute)}
+.bar .tr{height:8px;border-radius:5px;background:rgba(255,255,255,.07);overflow:hidden}
+.bar .tr i{display:block;height:100%;border-radius:5px;background:var(--c);box-shadow:0 0 10px var(--c);transition:width 1s}
+.donut{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.donut svg{width:130px;height:130px;transform:rotate(-90deg)}
+.donut circle{fill:none;stroke-width:16}
+.leg{display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:var(--mute)}
+.leg span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:8px;background:var(--c)}
+.term{font-size:12px;line-height:1.75;max-height:230px;overflow:auto;color:#b8c2ff}
+.term .ok{color:var(--green)}.term .hi{color:var(--cyan)}.term .tm{color:var(--mute)}
+.term .cur::after{content:"▋";animation:blink 1s steps(1) infinite;color:var(--cyan)}
+@keyframes blink{50%{opacity:0}}
+.next{display:flex;align-items:baseline;gap:10px}
+.next .big{font-size:38px;font-weight:700;letter-spacing:-1px}
+.prog{height:6px;border-radius:4px;background:rgba(255,255,255,.07);overflow:hidden;margin-top:10px}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink));transition:width 1s linear}
+
+
+/* profile + usability polish */
+.btn:disabled{opacity:.45;cursor:not--allowed;transform:none}
+button,a,input{touch-action:manipulation}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.header-actions{display:flex;gap:8px;flex-wrap:wrap}
+.profile-strip{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:-8px}
+.profile-strip .pill{font-size:11.5px}
+.dialog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.dialog-head .hint{font-size:12px;color:var(--mute);line-height:1.5;margin:4px 0 16px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field.full{grid-column:1/-1}
+.field label{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--mute)}
+.field input,.field textarea{width:100%;padding:10px 12px;border-radius:11px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font:inherit;font-size:13px}
+.field textarea{min-height:78px;resize:vertical}
+.field input::placeholder,.field textarea::placeholder{color:#68719f}
+.profile-note{padding:10px 12px;border:1px solid rgba(34,228,255,.2);background:rgba(34,228,255,.05);border-radius:11px;color:var(--mute);font-size:11.5px;line-height:1.5;margin-top:12px}
+.secondary-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;margin-top:14px}
+.status-note{font-size:11px;color:var(--mute);margin-top:8px}
+.feed-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:620px){
+  .wrap{padding:14px 12px 40px}
+  header{gap:9px}
+  .header-actions{width:100%}
+  .header-actions .btn{flex:1}
+  .form-grid{grid-template-columns:1fr}
+  .field.full{grid-column:auto}
+  dialog{padding:20px}
+}
+
+dialog{margin:auto;border:1px solid var(--line);border-radius:20px;background:#0b0e22;color:var(--text);padding:26px;width:min(520px,92vw)}
+dialog::backdrop{background:rgba(2,3,10,.7);backdrop-filter:blur(6px)}
+dialog h2{font-size:19px;margin-bottom:6px}dialog p{color:var(--mute);font-size:13px;margin-bottom:14px}
+dialog input[type=text]{width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font:inherit;margin-bottom:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-top:6px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,30px);opacity:0;padding:11px 18px;border-radius:12px;background:#0f1330;
+  border:1px solid var(--cyan);box-shadow:0 0 30px rgba(34,228,255,.3);transition:.35s;z-index:10;font-size:13.5px}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.link-state{font-size:10px;padding:4px 7px;border-radius:7px;border:1px solid var(--line);color:var(--mute)}
+.link-state.verified{color:var(--green);border-color:rgba(61,255,166,.35)}
+.link-state.source{color:var(--cyan);border-color:rgba(34,228,255,.3)}
+.link-state.invalid{color:var(--pink)}
+.btn[disabled]{opacity:.4;cursor:not-allowed;pointer-events:none}
+.card .acts{flex-wrap:wrap}
+#applicationDlg{width:min(720px,calc(100vw - 28px));max-height:88vh;overflow:auto}
+#applicationDlg textarea{width:100%;padding:12px;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;font:inherit;line-height:1.55}
+
+
+/* CareerPilot agent workspace */
+.app-nav{display:flex;gap:8px;flex-wrap:wrap;margin:-4px 0 20px;padding:7px;border:1px solid var(--line);border-radius:15px;background:rgba(16,20,42,.55);backdrop-filter:blur(14px)}
+.nav-item{border:1px solid transparent;background:transparent;color:var(--mute);padding:10px 15px;border-radius:10px;font:inherit;font-size:13px}.nav-item.active{color:#05060f;background:linear-gradient(110deg,var(--cyan),#a78bfa);font-weight:700}.app-page{display:none}.app-page.active{display:block;animation:rise .35s both}.page-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin:14px 0 20px}.page-heading h1{font-size:clamp(27px,4vw,40px);letter-spacing:-1px}.page-heading p{color:var(--mute);margin-top:6px}.eyebrow{font:11px 'JetBrains Mono',monospace;letter-spacing:2px;color:var(--cyan);margin-bottom:8px}.agent-status{font:11px 'JetBrains Mono',monospace;color:var(--green);border:1px solid rgba(61,255,166,.25);padding:9px 12px;border-radius:30px}.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px}.feature-grid.two{grid-template-columns:repeat(2,1fr)}.feature-card{padding:22px;min-width:0}.feature-card h2{font-size:22px;margin:12px 0 5px}.feature-card textarea{width:100%;border:1px solid var(--line);background:var(--panel2);border-radius:12px;padding:12px;color:var(--text);font:inherit;resize:vertical}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.section-head h3{margin:0}.priority-list,.gap-list{display:flex;flex-direction:column;gap:10px}.priority,.gap-item{padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);font-size:13px}.priority b,.gap-item b{display:block;margin-bottom:3px}.insight-copy{color:#c6ccef;font-size:13.5px;line-height:1.7}.agent-jobs{margin-bottom:16px}.agent-match-list{display:flex;flex-direction:column;gap:10px;margin-top:14px}.agent-match{display:grid;grid-template-columns:52px 1fr auto;gap:13px;align-items:center;padding:13px;border:1px solid var(--line);background:var(--panel2);border-radius:14px}.agent-match h4{font-size:14px}.agent-match p{font-size:12px;color:var(--mute);margin-top:3px}.match-score{font:700 20px 'JetBrains Mono',monospace;color:var(--cyan)}.match-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.match-actions button{font-size:11px;padding:6px 9px}.match-meter{height:5px;background:rgba(255,255,255,.07);border-radius:9px;margin-top:8px;overflow:hidden}.match-meter i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--violet))}.hint{color:var(--mute);font-size:12px;line-height:1.55}.analytics-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}.analytics-kpi{padding:19px;border:1px solid var(--line);background:var(--panel);border-radius:15px}.analytics-kpi b{display:block;font-size:29px;color:var(--cyan)}.analytics-kpi span{font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:1px}.funnel-row{display:grid;grid-template-columns:90px 1fr 30px;gap:10px;align-items:center;margin:12px 0;font-size:12px;color:var(--mute)}.funnel-track{height:9px;background:rgba(255,255,255,.07);border-radius:8px;overflow:hidden}.funnel-track i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--violet))}.profile-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:16px;margin-bottom:16px}.profile-avatar{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;background:linear-gradient(135deg,var(--cyan),var(--violet));color:#05060f;font-size:24px;font-weight:700}.profile-tags{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}.profile-tags span{font-size:11px;padding:5px 9px;border:1px solid var(--line);border-radius:20px;color:var(--cyan)}.profile-summary{font-size:13px;line-height:1.7;color:#c6ccef;margin:12px 0}.profile-facts{border-top:1px solid var(--line);padding-top:12px;display:grid;gap:8px;color:var(--mute);font-size:12px}.resume-upload{display:flex;gap:12px;align-items:center;padding:14px;border:1px dashed rgba(34,228,255,.4);border-radius:13px;background:rgba(34,228,255,.035)}.upload-icon{font-size:25px;color:var(--cyan)}.upload-btn{display:inline-block;margin-top:12px}.profile-note{font-size:11px;color:var(--mute);line-height:1.6;margin-top:12px}.empty-agent{padding:25px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:13px}.two .feature-card{min-height:220px}
+@media(max-width:900px){.feature-grid,.feature-grid.two,.profile-layout{grid-template-columns:1fr}.analytics-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.agent-match{grid-template-columns:44px 1fr}.agent-match .match-actions{grid-column:1/-1;justify-content:flex-start}.analytics-grid{grid-template-columns:1fr 1fr}.nav-item{flex:1;padding:9px 7px;font-size:11px}}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="logo"><i>✦</i><div>CareerPilot<small>Autonomous job agent</small></div></div>
+  <div class="spacer"></div>
+  <div class="pill"><span class="dot" id="dot"></span><span id="mode"><b>AGENT ONLINE</b></span></div>
+  <div class="pill mono" id="updated">syncing…</div>
+  <button class="btn" id="profileBtn" aria-label="Edit your profile">◉ My profile</button>
+  <button class="btn" id="backupBtn" aria-label="Export your CareerPilot backup">⇩ Backup</button>
+  <button class="btn" id="settingsBtn" aria-label="Open data settings">⚙ Data source</button>
+</header>
+<nav class="app-nav" aria-label="Main navigation">
+  <button class="nav-item active" data-page="dashboard">◈ Dashboard</button>
+  <button class="nav-item" data-page="agent">✦ Career agent</button>
+  <button class="nav-item" data-page="analytics">▥ Analytics</button>
+  <button class="nav-item" data-page="profile">◉ Profile & resume</button>
+</nav>
+
+<div id="page-dashboard" class="app-page active">
+<section class="hero">
+  <div class="glass hero-l">
+    <div>
+      <div class="pill" style="margin-bottom:16px"><b>BA</b> · <b>Product</b> · <b>Project</b> roles · scanning hourly</div>
+      <h1>Your job search,<br><span class="grad">on autopilot.</span></h1>
+      <p style="margin-top:12px">Your scheduled agent checks configured company career pages and job-alert sources, scores openings against your target roles, and surfaces promising opportunities here.</p>
+    </div>
+    <div class="kpis">
+      <div class="kpi c1"><div class="n" data-count="scanned">0</div><div class="l">Jobs scanned</div></div>
+      <div class="kpi c2"><div class="n" data-count="strong">0</div><div class="l">Strong matches</div></div>
+      <div class="kpi c3"><div class="n" data-count="emailed">0</div><div class="l">Auto-emailed</div></div>
+      <div class="kpi c4"><div class="n" data-count="applied">0</div><div class="l">Applied</div></div>
+    </div>
+  </div>
+
+  <div class="glass hero-r">
+    <h3 style="align-self:flex-start">Match radar</h3>
+    <div class="radar" id="radar">
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <g fill="none" stroke="rgba(130,150,255,.28)" stroke-width=".6">
+          <circle cx="100" cy="100" r="96"/><circle cx="100" cy="100" r="72"/>
+          <circle cx="100" cy="100" r="48"/><circle cx="100" cy="100" r="24"/>
+          <path d="M100 4V196M4 100H196M32 32L168 168M168 32L32 168" stroke-dasharray="2 3"/>
+        </g>
+        <circle cx="100" cy="100" r="3" fill="#22e4ff"/>
+      </svg>
+      <div class="sweep" aria-hidden="true"></div>
+    </div>
+    <div class="radar-legend"><span style="--c:var(--green)">85+ hot</span><span style="--c:var(--cyan)">70–84 strong</span><span style="--c:var(--violet)">60–69 decent</span><span class="mono">closer to centre = better fit</span></div>
+  </div>
+</section>
+
+<section class="main">
+  <div class="glass panel">
+    <h3>Live match feed</h3>
+    <div class="toolbar">
+      <div class="tabs" role="tablist" id="tabs"></div>
+    </div>
+    <div class="toolbar">
+      <label class="search"><span aria-hidden="true">⌕</span><input id="q" placeholder="Search title, company, city…" aria-label="Search jobs"><kbd>/</kbd></label>
+      <label class="range">Min fit <input type="range" id="min" min="0" max="95" step="5" value="60"><b class="mono" id="minv">60</b></label>
+    </div>
+    <div class="toolbar" id="chips" aria-label="Source filter"></div>
+    <div class="feed" id="feed" aria-live="polite" aria-busy="false"></div>
+  </div>
+
+  <aside class="side">
+    <div class="glass panel">
+      <h3>Next autonomous scan</h3>
+      <div class="next"><div class="big mono" id="cd">--:--</div><div style="color:var(--mute);font-size:12.5px">runs every hour,<br>no action from you</div></div>
+      <div class="prog"><i id="prog" style="width:0"></i></div>
+    </div>
+    <div class="glass panel">
+      <h3>Pipeline</h3>
+      <div class="stages" id="stages"></div>
+    </div>
+    <div class="glass panel">
+      <h3>Fit distribution</h3>
+      <div class="bars" id="bars"></div>
+    </div>
+    <div class="glass panel">
+      <h3>Where jobs come from</h3>
+      <div class="donut"><svg viewBox="0 0 120 120" id="donut" aria-hidden="true"></svg><div class="leg" id="leg"></div></div>
+    </div>
+    <div class="glass panel">
+      <h3>Agent log</h3>
+      <div class="term mono" id="term"></div>
+    </div>
+  </aside>
+</section>
+</div>
+</div>
+
+<section id="page-agent" class="app-page">
+  <div class="page-heading"><div><div class="eyebrow">PERSONAL CAREER AGENT</div><h1>Good evening, <span class="grad" id="agentName">there</span>.</h1><p>Your next best career move, based on your saved profile and live job feed.</p></div><div class="agent-status"><span class="dot"></span> PROFILE-POWERED MATCHING</div></div>
+  <div class="feature-grid">
+    <article class="glass feature-card"><h3>Today's priorities</h3><div id="agentPriorities" class="priority-list"></div></article>
+    <article class="glass feature-card"><h3>Your positioning</h3><div id="positioning" class="insight-copy"></div></article>
+    <article class="glass feature-card"><h3>Skill gaps to close</h3><div id="skillGaps" class="gap-list"></div></article>
+  </div>
+  <div class="glass panel agent-jobs"><div class="section-head"><div><h3>Best opportunities for your profile</h3><p class="hint">Match scores are calculated locally from job text and your saved profile. They are not recruiter decisions.</p></div><button class="btn" id="refreshAgentBtn">Recalculate ↻</button></div><div id="agentMatches" class="agent-match-list"></div></div>
+  <div class="feature-grid two">
+    <article class="glass feature-card"><h3>Interview preparation studio</h3><p class="hint">Choose a job above to generate role-specific practice prompts from its title and description.</p><div id="interviewStudio" class="insight-copy">Select a matching job to prepare.</div></article>
+    <article class="glass feature-card"><h3>Recruiter outreach assistant</h3><p class="hint">Creates a message draft for your review. It does not send messages.</p><textarea id="recruiterDraft" rows="5" placeholder="Select a job to draft a concise LinkedIn note..."></textarea><div class="row"><button class="btn" id="copyRecruiterBtn">Copy message</button></div></article>
+  </div>
+</section>
+
+<section id="page-analytics" class="app-page">
+  <div class="page-heading"><div><div class="eyebrow">CAREER PERFORMANCE</div><h1>Progress, not just activity.</h1><p>Understand which applications are moving forward and where to focus next.</p></div></div>
+  <div class="analytics-grid" id="analyticsKpis"></div>
+  <div class="feature-grid two"><article class="glass feature-card"><h3>Application funnel</h3><div id="funnel" class="funnel"></div></article><article class="glass feature-card"><h3>Role fit distribution</h3><div id="roleDistribution" class="gap-list"></div></article></div>
+  <div class="glass panel"><h3>Outcome tracking</h3><p class="hint">Interview-call rate becomes meaningful only after enough real applications and outcomes are recorded. CareerPilot will not invent a benchmark or probability.</p><div id="outcomeNote" class="insight-copy"></div></div>
+</section>
+
+<section id="page-profile" class="app-page">
+  <div class="page-heading"><div><div class="eyebrow">YOUR CAREER IDENTITY</div><h1>Profile & <span class="grad">resume vault.</span></h1><p>Keep your career details in one place. The agent uses this saved information to score and tailor opportunities.</p></div><button class="btn go" id="editProfileFromPage">Edit profile</button></div>
+  <div class="profile-layout"><article class="glass feature-card"><div class="profile-avatar" id="profileAvatar">CP</div><h2 id="profileDisplayName">Your name</h2><p id="profileDisplayHeadline" class="hint"></p><div class="profile-tags" id="profileDisplayRoles"></div><div class="profile-summary" id="profileDisplaySummary"></div><div class="profile-facts" id="profileDisplayFacts"></div></article>
+  <article class="glass feature-card"><h3>Resume vault</h3><div class="resume-upload"><div class="upload-icon">⇧</div><div><b id="resumeFileLabel">No resume attached</b><p class="hint">Upload a PDF for reference and paste its text below for local matching.</p></div></div><label class="btn upload-btn">Choose resume PDF<input id="resumeFile" type="file" accept="application/pdf,.txt" hidden></label><label class="field full" style="margin-top:14px"><span>Resume text for matching</span><textarea id="resumeText" rows="9" placeholder="Paste your resume text here. This stays in this browser unless you export a backup."></textarea></label><div class="row"><button class="btn" id="clearResumeBtn">Clear resume text</button><button class="btn go" id="saveResumeBtn">Save resume details</button></div><p class="profile-note">Privacy: profile and resume text are stored in this browser's local storage. They are not sent to job boards by this dashboard. Avoid placing private resume data in a public GitHub repository.</p></article></div>
+  <div class="glass panel"><div class="section-head"><h3>Data portability</h3><div class="row" style="margin:0"><button class="btn" id="profileBackupBtn">Export backup</button><button class="btn" id="profileAgentExportBtn">Export agent profile</button></div></div><p class="hint">Use a backup to move your profile and application stages to another browser. Export agent profile to update the scheduled scanner's matching configuration.</p></div>
+  <div class="glass panel" style="margin-top:16px"><div class="section-head"><div><div class="eyebrow">COMMUNITY</div><h3>Hired Together</h3><p class="hint">Opportunities are better shared. Connect with the CareerPilot community.</p></div><a class="btn go" href="https://t.me/boost/hiredtogether" target="_blank" rel="noopener noreferrer">Open Telegram ↗</a></div><p class="profile-note">Telegram destination: <span class="mono">t.me/boost/hiredtogether</span></p></div>
+</section>
+
+<dialog id="dlg">
+  <div class="dialog-head"><div><h2>Connect your job data</h2>
+  <p class="hint">CareerPilot reads the <span class="mono">jobs.json</span> file produced by your GitHub Action. Use a public raw-file URL, or load a JSON snapshot manually.</p></div></div>
+  <div class="field full"><label for="url">Public jobs.json URL</label><input type="text" id="url" placeholder="https://raw.githubusercontent.com/you/repo/main/jobs.json" aria-label="jobs.json URL"></div>
+  <div class="field full"><label for="communityUrl">Telegram community link</label><input type="url" id="communityUrl" value="https://t.me/boost/hiredtogether" placeholder="https://t.me/your-community"></div>
+  <div class="profile-note">Security: this dashboard is a browser app. Do not paste GitHub tokens, passwords, or API keys here. For a private repository, use a safe authenticated hosting/proxy setup rather than storing a token in browser storage.</div>
+  <div class="row">
+    <label class="btn">Load JSON file<input type="file" id="file" accept=".json" hidden></label>
+    <button class="btn" id="demoBtn">Preview demo</button>
+    <button class="btn go" id="saveBtn">Save &amp; connect</button>
+  </div>
+</dialog>
+
+<dialog id="profileDlg">
+  <div class="dialog-head"><div><h2>Your CareerPilot profile</h2>
+  <p class="hint">Your profile is saved in this browser. Edit it anytime; export a backup before changing devices or browsers.</p></div></div>
+  <div class="form-grid">
+    <div class="field"><label for="pName">Full name</label><input id="pName" autocomplete="name" placeholder="Your name"></div>
+    <div class="field"><label for="pExp">Experience</label><input id="pExp" placeholder="e.g. 3 years"></div>
+    <div class="field full"><label for="pHeadline">Professional headline</label><input id="pHeadline" placeholder="e.g. QA / Data professional transitioning to Product"></div>
+    <div class="field full"><label for="pRoles">Target roles (comma separated)</label><input id="pRoles" placeholder="AI Product Manager, Data Product Manager, APM"></div>
+    <div class="field"><label for="pLocations">Preferred locations</label><input id="pLocations" placeholder="Pune, Mumbai, Remote"></div>
+    <div class="field"><label for="pSalary">Target compensation (optional)</label><input id="pSalary" placeholder="e.g. 20+ LPA"></div>
+    <div class="field full"><label for="pSkills">Core skills (comma separated)</label><textarea id="pSkills" placeholder="SQL, ETL, stakeholder management, product discovery..."></textarea></div>
+    <div class="field full"><label for="pSummary">Profile summary</label><textarea id="pSummary" placeholder="A short summary recruiters and the job-matching agent should understand..."></textarea></div>
+    <div class="field"><label for="pEmail">Email (optional)</label><input id="pEmail" type="email" placeholder="you@example.com"></div>
+    <div class="field"><label for="pPhone">Phone (optional)</label><input id="pPhone" placeholder="Contact number"></div>
+    <div class="field"><label for="pLinkedin">LinkedIn URL</label><input id="pLinkedin" placeholder="https://linkedin.com/in/..."></div>
+    <div class="field"><label for="pPortfolio">Portfolio / GitHub URL</label><input id="pPortfolio" placeholder="https://..."></div>
+    <div class="field"><label for="pNotice">Notice period</label><input id="pNotice" placeholder="e.g. 30 days"></div>
+    <div class="field"><label for="pWorkMode">Work preference</label><input id="pWorkMode" placeholder="Hybrid, remote, onsite"></div>
+    <div class="field full"><label for="pResumeText">Resume text (for job matching)</label><textarea id="pResumeText" rows="6" placeholder="Paste resume text here for richer job-by-job matching..."></textarea></div>
+  </div>
+  <div class="profile-note">This profile is stored locally in your browser. Your job agent's scoring profile is configured separately in <span class="mono">config.yaml</span> in your GitHub repository. The included config is prefilled with the same target-role direction.</div>
+  <div class="secondary-actions">
+    <div><button class="btn" id="exportAgentProfileBtn">Export agent profile</button> <button class="btn" id="exportBackupBtn">Export backup</button><label class="btn">Import backup<input type="file" id="importBackupFile" accept=".json" hidden></label></div>
+    <div class="row" style="margin:0"><button class="btn" id="closeProfileBtn">Close</button><button class="btn go" id="saveProfileBtn">Save profile</button></div>
+  </div>
+  <div class="status-note" id="profileSavedAt" aria-live="polite"></div>
+</dialog>
+
+<dialog id="applicationDlg">
+  <div class="dialog-head"><div><h2 id="appTitle">Application workspace</h2><p class="hint" id="appMeta">Review the prepared application before proceeding.</p></div></div>
+  <div class="profile-note" id="appVerification">Link verification status</div>
+  <div class="field full"><label for="coverDraft">AI-prepared cover letter draft</label><textarea id="coverDraft" rows="10" style="min-height:220px"></textarea></div>
+  <div class="profile-note">CareerPilot prepares your application but does not claim submission until you complete the employer's form and confirm it. Never provide passwords, OTPs or CAPTCHA answers to the agent.</div>
+  <div class="secondary-actions">
+    <div><button class="btn" id="copyCoverBtn">Copy cover letter</button></div>
+    <div class="row" style="margin:0"><button class="btn" id="closeAppBtn">Close</button><button class="btn" id="markSubmittedBtn">I submitted this</button><button class="btn go" id="openApplyBtn">Open application ↗</button></div>
+  </div>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>{try{const x=new URL(u);return ['http:','https:'].includes(x.protocol)&&!/(^|\.)example\.(com|org)$|localhost/i.test(x.hostname)?x.href:'#'}catch(e){return '#'}};
+const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}},
+             set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+let state=store.get('cp_state',{}), cfg=store.get('cp_cfg',{url:'',communityUrl:'https://t.me/boost/hiredtogether'});
+cfg.communityUrl=cfg.communityUrl||'https://t.me/boost/hiredtogether';
+let jobs=[], meta={emailed_total:0,updated:null}, demo=false;
+let view='inbox', minScore=60, src='all', q='';
+let activeApplication=null;
+
+const col=s=>s>=85?'var(--green)':s>=70?'var(--cyan)':'var(--violet)';
+const stageOf=j=>state[j.id]||'new';
+const SRC_COL={greenhouse:'#3dffa6',lever:'#22e4ff',ashby:'#ffc857','email-alert':'#8b5cf6',adzuna:'#ff4ecd'};
+const srcCol=s=>SRC_COL[s]||'#ffc857';
+
+/* ---------- demo data ---------- */
+function demoData(){
+  let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  const T=['Senior Business Analyst','Business Analyst – Data & Reporting','Product Analyst','Associate Product Manager','Technical Product Owner','Business Systems Analyst','Data Product Manager','Project Manager – Analytics','Product Manager, Growth','Analytics Manager','Business Analyst – Fintech','Program Analyst'];
+  const C=['Razorpay','PhonePe','CRED','Meesho','Swiggy','Zerodha','Groww','Freshworks','Postman','Flipkart','Atlassian','Cleartax','Zoho','Paytm'];
+  const L=['Pune','Mumbai','Bengaluru','Hyderabad','Remote','Pune (Hybrid)','Gurugram'];
+  const S=['greenhouse','lever','email-alert','adzuna','email-alert','greenhouse'];
+  const out=[];
+  for(let i=0;i<46;i++){
+    const m=Math.floor(i*i*1.1+rnd()*40);
+    out.push({id:'demo'+i,title:T[Math.floor(rnd()*T.length)],company:C[Math.floor(rnd()*C.length)],
+      location:L[Math.floor(rnd()*L.length)],url:'https://example.com/job/'+i,source:S[Math.floor(rnd()*S.length)],
+      score:Math.round(48+rnd()*50),status:'new',first_seen:new Date(Date.now()-m*60000).toISOString()});
+  }
+  return {updated:new Date().toISOString(),emailed_total:9,jobs:out};
+}
+
+
+/* ---------- profile + portable backup ---------- */
+const DEFAULT_PROFILE = {
+  name:'',
+  experience:'',
+  headline:'',
+  roles:'',
+  locations:'',
+  salary:'',
+  skills:'',
+  summary:'',
+  email:'',phone:'',linkedin:'',portfolio:'',notice:'',workMode:'',resumeText:'',resumeFileName:''
+};
+let profile=store.get('cp_profile',DEFAULT_PROFILE);
+function fillProfileForm(){
+  const map={pName:'name',pExp:'experience',pHeadline:'headline',pRoles:'roles',pLocations:'locations',pSalary:'salary',pSkills:'skills',pSummary:'summary',pEmail:'email',pPhone:'phone',pLinkedin:'linkedin',pPortfolio:'portfolio',pNotice:'notice',pWorkMode:'workMode',pResumeText:'resumeText'};
+  Object.entries(map).forEach(([id,key])=>$('#'+id).value=profile[key]||'');
+  $('#profileSavedAt').textContent=localStorage.getItem('cp_profile_saved')?'Saved on this browser · '+new Date(localStorage.getItem('cp_profile_saved')).toLocaleString():'Not saved yet';
+}
+function saveProfile(){
+  profile={
+    name:$('#pName').value.trim(),
+    experience:$('#pExp').value.trim(),
+    headline:$('#pHeadline').value.trim(),
+    roles:$('#pRoles').value.trim(),
+    locations:$('#pLocations').value.trim(),
+    salary:$('#pSalary').value.trim(),
+    skills:$('#pSkills').value.trim(),
+    summary:$('#pSummary').value.trim(),email:$('#pEmail').value.trim(),phone:$('#pPhone').value.trim(),linkedin:$('#pLinkedin').value.trim(),portfolio:$('#pPortfolio').value.trim(),notice:$('#pNotice').value.trim(),workMode:$('#pWorkMode').value.trim(),resumeText:$('#pResumeText').value.trim(),resumeFileName:profile.resumeFileName||''
+  };
+  if(!profile.name){toast('Please add your name');$('#pName').focus();return}
+  store.set('cp_profile',profile);
+  try{localStorage.setItem('cp_profile_saved',new Date().toISOString())}catch(e){}
+  $('#profileSavedAt').textContent='Saved on this browser · '+new Date().toLocaleString();
+  $('#profileDlg').close();
+  toast('Profile saved on this device');
+}
+function exportAgentProfile(){
+  const splitList=value=>value.split(',').map(x=>x.trim().toLowerCase()).filter(Boolean);
+  const payload={
+    name:profile.name||'',
+    years_experience:parseInt(profile.experience,10)||0,
+    titles:splitList(profile.roles),
+    skills:splitList(profile.skills),
+    blacklist_words:['intern','fresher','trainee','sales'],
+    locations:splitList(profile.locations),
+    summary:profile.summary||profile.headline||''
+  };
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='profile.json';a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  toast('Agent profile exported — add profile.json to your repo');
+}
+function exportBackup(){
+  const payload={app:'CareerPilot',version:1,exported_at:new Date().toISOString(),profile,state,config:{url:cfg.url||'',communityUrl:cfg.communityUrl||''}};
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='careerpilot-backup.json';a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  toast('Backup exported');
+}
+async function importBackup(file){
+  try{
+    const data=JSON.parse(await file.text());
+    if(data.app!=='CareerPilot')throw new Error('This is not a CareerPilot backup');
+    if(data.profile){profile={...DEFAULT_PROFILE,...data.profile};store.set('cp_profile',profile)}
+    if(data.state&&typeof data.state==='object'){state=data.state;store.set('cp_state',state)}
+    if(data.config&&typeof data.config.url==='string'){cfg={url:data.config.url,communityUrl:data.config.communityUrl||''};store.set('cp_cfg',cfg)}
+    fillProfileForm();renderAll();toast('Backup restored');
+  }catch(e){toast('Could not import backup: '+e.message)}
+}
+
+/* ---------- load ---------- */
+async function fetchJson(url){
+  const r=await fetch(url+(url.includes('?')?'&':'?')+'t='+Date.now(),{cache:'no-store'});
+  if(!r.ok)throw new Error('HTTP '+r.status);
+  const data=await r.json();
+  if(!data || !Array.isArray(data.jobs))throw new Error('Invalid jobs.json format');
+  return data;
+}
+function ingest(d,isDemo){
+  jobs=(d.jobs||[]).filter(j=>/^https?:\/\//i.test(j.application_url||j.url||'')&&!/example\.(com|org)|localhost/i.test(j.application_url||j.url||'')).map(j=>({...j,first_seen:parseTs(j.first_seen)}));
+  jobs.forEach(j=>{if(!state[j.id]&&j.application_status==='prepared')state[j.id]='prepared'});store.set('cp_state',state);
+  meta={emailed_total:d.emailed_total||0,updated:d.updated};demo=!!isDemo;
+  $('#dot').classList.toggle('demo',demo);
+  $('#mode').innerHTML=demo?'<b>DEMO DATA</b>':'<b>AGENT ONLINE</b>';
+  $('#updated').textContent=(demo?'DEMO PREVIEW · ':'last scan ')+(demo?'not live jobs':ago(new Date(d.updated)))+' · '+jobs.length+' jobs';
+  renderAll();
+}
+function parseTs(s){if(!s)return new Date();const t=/Z|[+-]\d\d:?\d\d$/.test(s)?s:s.replace(' ','T')+'Z';const d=new Date(t);return isNaN(d)?new Date():d}
+async function load(){
+  const source=cfg.url||'jobs.json';
+  try{
+    const data=await fetchJson(source);
+    ingest(data,false);
+    $('#updated').title='Source: '+source;
+  }catch(e){
+    ingest({updated:new Date().toISOString(),emailed_total:0,jobs:[]},false);
+    $('#mode').innerHTML='<b>WAITING FOR LIVE FEED</b>';
+    $('#updated').textContent='no live feed';
+    $('#updated').title='Could not load '+source+': '+e.message+' · Demo data is not substituted automatically.';
+    toast('Live jobs feed unavailable. Check Data source.');
+  }
+}
+
+/* ---------- helpers ---------- */
+function ago(d){const m=Math.max(0,Math.round((Date.now()-d)/60000));
+  if(m<1)return 'just now';if(m<60)return m+'m ago';const h=Math.round(m/60);if(h<24)return h+'h ago';return Math.round(h/24)+'d ago'}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),2200)}
+function countUp(el,to){const from=+el.dataset.v||0;el.dataset.v=to;const t0=performance.now();
+  (function f(t){const p=Math.min(1,(t-t0)/800);el.textContent=Math.round(from+(to-from)*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)}
+const hash=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h};
+
+
+function linkUsable(j){return safeUrl(j.application_url||j.url)!=='#' && (j.url_verified===true || j.url_verified===1 || ['greenhouse','lever','ashby','adzuna'].includes(j.source));}
+function linkBadge(j){if(j.url_verified===true||j.url_verified===1)return '<span class="link-state verified">✓ LINK VERIFIED</span>';if(['greenhouse','lever','ashby','adzuna'].includes(j.source))return '<span class="link-state source">SOURCE LISTED · CHECK BLOCKED/UNKNOWN</span>';return '<span class="link-state invalid">UNVERIFIED LINK</span>'}
+function openApplicationDraft(id){
+  const j=jobs.find(x=>x.id===id);if(!j)return;activeApplication=j;
+  $('#appTitle').textContent=j.title+' · '+(j.company||'Company');
+  $('#appMeta').textContent=(j.location||'Location not specified')+' · Match '+j.score+'% · '+j.source;
+  $('#appVerification').textContent=(j.url_verified?'Application URL was HTTP-verified on the last scan. ':'Listing was returned by the configured source, but the destination could not be fully HTTP-verified. ')+(j.verification_status||'Status unavailable');
+  const draft=j.application_draft||('Dear Hiring Team,\n\nI am interested in the '+j.title+' opportunity'+(j.company?' at '+j.company:'')+'.\n\n'+(profile.summary||profile.headline||'I bring relevant experience and a strong interest in this role.')+'\n\nI would welcome the opportunity to discuss how my experience can contribute to your team.\n\nRegards,\n'+(profile.name||'Candidate'));
+  $('#coverDraft').value=draft;$('#applicationDlg').showModal();
+}
+
+/* ---------- render ---------- */
+function filtered(){
+  const ql=q.toLowerCase();
+  return jobs.filter(j=>{
+    const st=stageOf(j);
+    if(view==='inbox'?st!=='new':view!=='all'&&st!==view)return false;
+    if(j.score<minScore)return false;
+    if(src!=='all'&&j.source!==src)return false;
+    if(ql&&!(`${j.title} ${j.company} ${j.location}`.toLowerCase().includes(ql)))return false;
+    return true;
+  }).sort((a,b)=>b.first_seen-a.first_seen);
+}
+function renderKpis(){
+  const k={scanned:jobs.length,strong:jobs.filter(j=>j.score>=75).length,emailed:meta.emailed_total,
+           applied:jobs.filter(j=>['applied','interview','offer'].includes(stageOf(j))).length};
+  document.querySelectorAll('[data-count]').forEach(e=>countUp(e,k[e.dataset.count]));
+}
+function renderTabs(){
+  const n=s=>jobs.filter(j=>s==='all'?true:stageOf(j)===s).length;
+  const T=[['inbox','Inbox','new'],['prepared','Prepared','prepared'],['opened','Opened','opened'],['applied','Applied','applied'],['interview','Interview','interview'],['offer','Offer','offer'],['skipped','Skipped','skipped'],['all','All','all']];
+  $('#tabs').innerHTML=T.map(([id,l,s])=>`<button class="tab" role="tab" aria-selected="${view===id}" data-view="${id}">${l}<span class="mono">${n(s)}</span></button>`).join('');
+}
+function renderChips(){
+  const s=['all',...new Set(jobs.map(j=>j.source))];
+  $('#chips').innerHTML=s.map(x=>`<button class="chip" aria-pressed="${src===x}" data-src="${esc(x)}">${x==='all'?'All sources':esc(x)}</button>`).join('');
+}
+function ring(s){const r=24,c=2*Math.PI*r;
+  return `<div class="ring"><svg viewBox="0 0 58 58"><circle class="bg" cx="29" cy="29" r="${r}"/><circle class="fg" cx="29" cy="29" r="${r}" stroke="${col(s)}" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-s/100)}" style="filter:drop-shadow(0 0 5px ${col(s)})"/></svg><b class="mono" style="color:${col(s)}">${s}</b></div>`}
+function renderFeed(){
+  const L=filtered();
+  if(!L.length){$('#feed').innerHTML='<div class="empty">No matching live jobs. Run the GitHub Action or check your jobs.json connection.<br>CareerPilot no longer fills this feed with fictional sample vacancies.</div>';return}
+  $('#feed').innerHTML=L.slice(0,80).map((j,i)=>{
+    const st=stageOf(j),fresh=Date.now()-j.first_seen<3600e3*3,usable=linkUsable(j);
+    const acts=st==='new'||st==='prepared'||st==='opened'
+      ?`<button class="btn" data-act="prepare" data-id="${esc(j.id)}">Prepare application</button><a class="btn go ${usable?'':'disabled'}" href="${esc(usable?safeUrl(j.application_url||j.url):'#')}" ${usable?'target="_blank" rel="noopener noreferrer"':'aria-disabled="true"'} data-act="open" data-id="${esc(j.id)}">Open application ↗</a><button class="btn" data-act="applied" data-id="${esc(j.id)}">I submitted this</button><button class="btn" data-act="skipped" data-id="${esc(j.id)}">Skip</button>`
+      :st==='applied'?`<button class="btn go" data-act="interview" data-id="${esc(j.id)}">→ Interview</button><button class="btn" data-act="new" data-id="${esc(j.id)}">Undo</button>`
+      :st==='interview'?`<button class="btn go" data-act="offer" data-id="${esc(j.id)}">→ Offer 🎉</button><button class="btn" data-act="applied" data-id="${esc(j.id)}">Back</button>`
+      :`<button class="btn" data-act="new" data-id="${esc(j.id)}">Restore</button>`;
+    return `<article class="card" style="animation-delay:${Math.min(i,10)*40}ms">${ring(j.score)}
+      <div><div class="t">${esc(j.title)}</div>
+      <div class="meta"><span>${esc(j.company||'Company n/a')}</span><span>·</span><span>${esc(j.location||'Location n/a')}</span>
+      <span class="tag src" style="color:${srcCol(j.source)}">${esc(j.source)}</span>${linkBadge(j)}${fresh?'<span class="tag new">NEW</span>':''}<span class="mono">${ago(j.first_seen)}</span></div></div>
+      <div class="acts">${acts}</div></article>`}).join('');
+}
+function renderSide(){
+  const cnt=s=>jobs.filter(j=>stageOf(j)===s).length;
+  $('#stages').innerHTML=[['new','Inbox','var(--cyan)'],['prepared','Prepared','var(--cyan)'],['opened','Opened','var(--violet)'],['applied','Applied','var(--violet)'],['interview','Interview','var(--pink)'],['offer','Offer','var(--green)']]
+    .map(([s,l,c])=>`<div class="stage"><div class="n" style="color:${c}">${cnt(s)}</div><div class="l">${l}</div></div>`).join('');
+  const B=[['85–100',85,101,'var(--green)'],['70–84',70,85,'var(--cyan)'],['60–69',60,70,'var(--violet)'],['< 60',0,60,'var(--mute)']];
+  const mx=Math.max(1,...B.map(([,a,b])=>jobs.filter(j=>j.score>=a&&j.score<b).length));
+  $('#bars').innerHTML=B.map(([l,a,b,c])=>{const n=jobs.filter(j=>j.score>=a&&j.score<b).length;
+    return `<div class="bar"><span class="mono">${l}</span><div class="tr"><i style="--c:${c};width:${n/mx*100}%"></i></div><span class="mono">${n}</span></div>`}).join('');
+  const by={};jobs.forEach(j=>by[j.source]=(by[j.source]||0)+1);
+  const tot=jobs.length||1,r=46,C=2*Math.PI*r;let off=0;
+  $('#donut').innerHTML=`<circle cx="60" cy="60" r="${r}" stroke="rgba(255,255,255,.06)"/>`+Object.entries(by).map(([s,n])=>{
+    const len=n/tot*C;const el=`<circle cx="60" cy="60" r="${r}" stroke="${srcCol(s)}" stroke-dasharray="${Math.max(0,len-2)} ${C}" stroke-dashoffset="${-off}"/>`;off+=len;return el}).join('');
+  $('#leg').innerHTML=Object.entries(by).map(([s,n])=>`<span style="--c:${srcCol(s)}">${esc(s)} · ${n}</span>`).join('');
+}
+function renderRadar(){
+  const R=$('#radar');R.querySelectorAll('.blip').forEach(b=>b.remove());
+  jobs.filter(j=>j.score>=minScore&&stageOf(j)==='new'&&linkUsable(j)).slice(0,48).forEach(j=>{
+    const h=hash(j.id),a=(h%360)*Math.PI/180,rad=.1+(100-j.score)/100*.78;
+    const b=document.createElement('button');b.className='blip';b.setAttribute('aria-label',`${j.title}, fit ${j.score}`);
+    b.title=`${j.title} @ ${j.company} · ${j.score}%`;
+    b.style.cssText=`left:${50+50*rad*Math.cos(a)}%;top:${50+50*rad*Math.sin(a)}%;--c:${col(j.score)};--d:${(h%30)/10}s`;
+    b.onclick=()=>{window.open(safeUrl(j.url),'_blank','noopener')};
+    R.appendChild(b)});
+}
+function renderLog(){
+  const top=[...jobs].sort((a,b)=>b.first_seen-a.first_seen).slice(0,7);
+  const t=d=>d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+  let h=`<div><span class="tm">[${t(new Date())}]</span> <span class="ok">✔</span> dashboard synced · ${jobs.length} jobs in memory</div>`;
+  top.forEach(j=>{h+=`<div><span class="tm">[${t(j.first_seen)}]</span> ${j.score>=75?'<span class="hi">⚡ match</span>':'<span class="tm">· seen</span>'} ${esc(j.title)} @ ${esc(j.company||'?')} <span class="${j.score>=75?'ok':'tm'}">${j.score}%</span></div>`});
+  h+=`<div><span class="tm">[${t(new Date())}]</span> <span class="hi">▸</span> standing by for next scan<span class="cur"></span></div>`;
+  $('#term').innerHTML=h;
+}
+function renderAll(){renderKpis();renderTabs();renderChips();renderFeed();renderSide();renderRadar();renderLog()}
+
+/* ---------- career agent intelligence (transparent local heuristics) ---------- */
+function words(v){return String(v||'').toLowerCase().split(/[^a-z0-9+#.]+/).filter(x=>x.length>2)}
+function list(v){return String(v||'').split(',').map(x=>x.trim()).filter(Boolean)}
+function jobAnalysis(j){
+  const body=(j.title+' '+(j.description||'')).toLowerCase(),roles=list(profile.roles),skills=list(profile.skills);
+  const roleHits=roles.filter(r=>body.includes(r.toLowerCase()));
+  const skillHits=skills.filter(k=>body.includes(k.toLowerCase()));
+  const resumeTokens=new Set(words(profile.resumeText||profile.summary));
+  const resumeHits=skills.filter(k=>resumeTokens.has(k.toLowerCase())||words(profile.resumeText||'').join(' ').includes(k.toLowerCase()));
+  const roleScore=roleHits.length?Math.min(100,55+roleHits.length*12):(/product|program|project|business analyst|data analyst/i.test(j.title)?58:35);
+  const resumeSource=(profile.resumeText||profile.summary||'').toLowerCase();
+  const resumeEvidence=skills.filter(k=>resumeSource.includes(k.toLowerCase()));
+  const evidencePool=profile.resumeText?resumeEvidence:skills;
+  const evidencedHits=skillHits.filter(k=>evidencePool.some(x=>x.toLowerCase()===k.toLowerCase()));
+  const skillScore=Math.min(100,Math.round(evidencedHits.length/Math.max(1,Math.min(evidencePool.length,12))*100));
+  const locationText=(j.location||'').toLowerCase(),locations=list(profile.locations).map(x=>x.toLowerCase());
+  const locationScore=!locationText||locations.some(x=>locationText.includes(x))?100:35;
+  const experienceScore=profile.experience?75:50;
+  const score=Math.max(0,Math.min(100,Math.round((roleScore*.38)+(skillScore*.37)+(locationScore*.15)+(experienceScore*.10))));
+  const missing=skills.filter(k=>!body.includes(k.toLowerCase())).slice(0,6);
+  const confidence=profile.resumeText?'medium':'low';
+  let likelihood=score>=85?'Higher relative fit':score>=70?'Moderate relative fit':'Lower relative fit';
+  return {score,roleHits,skillHits,missing,locationScore,experienceScore,confidence,likelihood,resumeHits,resumeCoverage:Math.round(resumeEvidence.length/Math.max(1,skills.length)*100)};
+}
+function switchPage(name){document.querySelectorAll('.app-page').forEach(p=>p.classList.toggle('active',p.id==='page-'+name));document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.page===name));if(name==='agent')renderAgent();if(name==='analytics')renderAnalytics();if(name==='profile')renderProfilePage();}
+function renderProfilePage(){
+  $('#profileDisplayName').textContent=profile.name||'Your name';$('#profileDisplayHeadline').textContent=profile.headline||'';$('#profileAvatar').textContent=(profile.name||'CP').split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase();$('#agentName').textContent=(profile.name||'there').split(' ')[0];
+  $('#profileDisplaySummary').textContent=profile.summary||'Add a profile summary to help CareerPilot understand your career direction.';
+  $('#profileDisplayRoles').innerHTML=list(profile.roles).map(x=>`<span>${esc(x)}</span>`).join('');
+  $('#profileDisplayFacts').innerHTML=[profile.experience&&`Experience · ${esc(profile.experience)}`,profile.locations&&`Locations · ${esc(profile.locations)}`,profile.salary&&`Target · ${esc(profile.salary)}`,profile.notice&&`Notice · ${esc(profile.notice)}`,profile.email&&`Email · ${esc(profile.email)}`,profile.linkedin&&`LinkedIn · ${esc(profile.linkedin)}`].filter(Boolean).map(x=>`<div>${x}</div>`).join('');
+  $('#resumeFileLabel').textContent=profile.resumeFileName||'No resume attached';$('#resumeText').value=profile.resumeText||'';
+}
+function renderAgent(){
+  $('#agentName').textContent=(profile.name||'there').split(' ')[0];
+  const ranked=jobs.map(j=>({...j,analysis:jobAnalysis(j)})).sort((a,b)=>b.analysis.score-a.analysis.score);
+  const applied=jobs.filter(j=>['applied','interview','offer'].includes(stageOf(j))).length;
+  const fresh=ranked.filter(j=>stageOf(j)==='new'&&linkUsable(j));
+  const tasks=[];if(!profile.resumeText)tasks.push(['Add resume text','Paste your resume in Profile & resume to improve matching quality.']);if(!cfg.url&&!jobs.length)tasks.push(['Connect a live job feed','Connect jobs.json to start working with actual vacancies.']);if(fresh.length)tasks.push(['Review your top matches',fresh.length+' actionable vacancies are waiting for review.']);if(applied)tasks.push(['Follow up on applications',`${applied} applications are in your pipeline. Record recruiter responses and next steps.`]);if(!tasks.length)tasks.push(['Keep your profile current','Update your experience, skills and preferences as your career develops.']);
+  $('#agentPriorities').innerHTML=tasks.slice(0,4).map(x=>`<div class="priority"><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('');
+  $('#positioning').innerHTML=`<b>${esc(profile.headline||'Technology professional')}</b><br><br>Your strongest positioning combines enterprise data operations, ETL/QA knowledge, stakeholder coordination and AI-related project exposure. Prioritise roles where product delivery, data workflows and business problem-solving overlap. This is a profile-based interpretation, not a recruiter assessment.`;
+  const common=['Product discovery and user research','PRDs, user stories and acceptance criteria','Product metrics and experimentation','Roadmap prioritisation (RICE / MoSCoW)','AI product evaluation and adoption metrics'];
+  const gaps=common.filter(x=>!new Set(words(profile.resumeText+' '+profile.skills)).has(words(x)[0]));
+  $('#skillGaps').innerHTML=gaps.slice(0,5).map((x,i)=>`<div class="gap-item"><b>${esc(x)}</b><span class="hint">Suggested development area · ${i<2?'High':'Medium'} priority</span></div>`).join('')||'<div class="gap-item">Keep adding evidence of your product work and measurable outcomes.</div>';
+  $('#agentMatches').innerHTML=ranked.slice(0,8).map(j=>{const a=j.analysis;return `<div class="agent-match"><div class="match-score">${a.score}%</div><div><h4>${esc(j.title)}</h4><p>${esc(j.company||'Company n/a')} · ${esc(j.location||'Location n/a')} · ${esc(a.skillHits.length)} job skill overlaps · ${a.resumeCoverage}% resume keyword coverage</p><div class="match-meter"><i style="width:${a.score}%"></i></div><p>Relative fit: ${esc(a.likelihood)} · ${esc(a.confidence)} confidence · not a true interview probability</p><p>Matched: ${esc(a.skillHits.slice(0,5).join(', ')||'No exact profile skill terms')} · Salary: ${esc(j.salary||j.salary_range||'Not disclosed')}</p></div><div class="match-actions"><button class="btn" data-agent-job="${esc(j.id)}">Analyse</button><button class="btn" data-company="${esc(j.company||'')}">Company ↗</button>${linkUsable(j)?`<a class="btn go" target="_blank" rel="noopener" href="${esc(safeUrl(j.application_url||j.url))}">Apply ↗</a>`:''}</div></div>`}).join('')||'<div class="empty-agent">No jobs loaded yet. Connect a live jobs.json feed to activate job matching.</div>';
+}
+function analyseJob(id){const j=jobs.find(x=>x.id===id);if(!j)return;const a=jobAnalysis(j);const missing=a.missing.slice(0,4);$('#interviewStudio').innerHTML=`<b>${esc(j.title)} · ${a.score}% profile match</b><br><br>Practice prompts:<br>1. Explain a product or process problem you identified and how you prioritised the solution.<br>2. How would you define success metrics for this role's product or workflow?<br>3. Describe a time you aligned technical and business stakeholders.<br>4. How would you investigate a drop in adoption or an operational KPI?<br><br><b>Evidence to prepare:</b> ${esc(missing.join(', ')||'Bring concrete examples and outcome metrics.')}<br><br><b>Job link status:</b> ${esc(j.verification_status||'Not supplied by source')}<br><b>Location fit:</b> ${a.locationScore===100?'Matches saved preference':'Review location / work-mode requirement'}`;
+  const background=profile.summary||profile.headline||'My experience and skills are relevant to this opportunity.';
+  const msg=`Hi [Recruiter name], I came across the ${j.title} opportunity at ${j.company||'your organisation'}. ${background} I would be glad to share how this experience could contribute to the team. Would you be open to connecting?\n\nRegards,\n${profile.name||'Your name'}`;$('#recruiterDraft').value=msg;
+}
+function renderAnalytics(){
+  const stages=['new','prepared','opened','applied','interview','offer','skipped'],count=s=>jobs.filter(j=>stageOf(j)===s).length;
+  const total=jobs.length,applied=count('applied')+count('interview')+count('offer'),interviews=count('interview')+count('offer');
+  const k=[['Jobs discovered',total],['Prepared',count('prepared')],['Applications submitted',applied],['Interview / offer',interviews]];
+  $('#analyticsKpis').innerHTML=k.map(x=>`<div class="analytics-kpi"><b>${x[1]}</b><span>${x[0]}</span></div>`).join('');
+  const max=Math.max(1,...stages.map(count));$('#funnel').innerHTML=stages.map(s=>`<div class="funnel-row"><span>${s[0].toUpperCase()+s.slice(1)}</span><div class="funnel-track"><i style="width:${count(s)/max*100}%"></i></div><b>${count(s)}</b></div>`).join('');
+  const groups={};jobs.forEach(j=>{const title=j.title.toLowerCase();const role=/ai|machine learning|gen.?ai/.test(title)?'AI / GenAI':/data/.test(title)?'Data':/project|program/.test(title)?'Project / Program':/business analyst/.test(title)?'Business Analyst':'Product / Other';groups[role]=(groups[role]||0)+1});
+  $('#roleDistribution').innerHTML=Object.entries(groups).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="gap-item"><b>${esc(k)}</b><span>${v} opportunities · ${Math.round(v/Math.max(1,total)*100)}% of feed</span></div>`).join('')||'No jobs to analyse yet.';
+  $('#outcomeNote').textContent=applied?`${interviews} interview-stage or offer-stage outcomes recorded from ${applied} submitted applications. This is your recorded pipeline, not a market-wide success probability.`:'No confirmed applications recorded yet. Mark a job as submitted only after the employer confirms receipt; then record interview and offer outcomes to build meaningful personal conversion analytics.';
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+  const nav=e.target.closest('[data-page]');if(nav){switchPage(nav.dataset.page);return}
+  const agentJob=e.target.closest('[data-agent-job]');if(agentJob){analyseJob(agentJob.dataset.agentJob);return}
+  const company=e.target.closest('[data-company]');if(company){const name=company.dataset.company;if(name)window.open('https://www.google.com/search?q='+encodeURIComponent(name+' company products careers reviews'),'_blank','noopener');return}
+  const t=e.target.closest('[data-view],[data-src],[data-act]');if(!t)return;
+  if(t.dataset.view){view=t.dataset.view;renderTabs();renderFeed()}
+  else if(t.dataset.src){src=t.dataset.src;renderChips();renderFeed()}
+  else if(t.dataset.act){
+    const a=t.dataset.act,id=t.dataset.id;
+    if(a==='prepare'){openApplicationDraft(id);if(stageOf(jobs.find(x=>x.id===id))==='new'){state[id]='prepared';store.set('cp_state',state);renderAll()}return}
+    if(a==='open'){if(t.getAttribute('href')==='#'){e.preventDefault();toast('This destination is not verified/actionable yet');return}state[id]='opened';store.set('cp_state',state);renderAll();return}
+    if(a==='new')delete state[id];else state[id]=a;
+    store.set('cp_state',state);renderAll();
+    toast(a==='skipped'?'Skipped':a==='offer'?'Offer! Amazing 🎉':a==='applied'?'Marked as submitted':'Moved to '+a);
+  }
+});
+$('#q').addEventListener('input',e=>{q=e.target.value;renderFeed()});
+$('#min').addEventListener('input',e=>{minScore=+e.target.value;$('#minv').textContent=minScore;renderFeed();renderRadar()});
+addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement.tagName!=='INPUT'){e.preventDefault();$('#q').focus()}});
+$('#settingsBtn').onclick=()=>{$('#url').value=cfg.url||'';$('#communityUrl').value=cfg.communityUrl||'https://t.me/boost/hiredtogether';$('#dlg').showModal()};
+$('#saveBtn').onclick=async()=>{
+  cfg={url:$('#url').value.trim(),communityUrl:$('#communityUrl').value.trim()};store.set('cp_cfg',cfg);$('#dlg').close();
+  await load();toast(demo?'Could not connect; showing demo data':'Connected to jobs.json');
+};
+$('#demoBtn').onclick=()=>{$('#dlg').close();ingest(demoData(),true);toast('Demo preview only — sample links are not real vacancies')};
+$('#file').onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{const data=JSON.parse(await f.text());if(!Array.isArray(data.jobs))throw new Error('Missing jobs array');ingest(data,false);$('#dlg').close();toast('Loaded '+f.name)}
+  catch(x){toast('That file is not valid CareerPilot JSON')}
+  e.target.value='';
+};
+$('#profileBtn').onclick=()=>{fillProfileForm();$('#profileDlg').showModal()};
+$('#editProfileFromPage').onclick=()=>{fillProfileForm();$('#profileDlg').showModal()};
+$('#profileBackupBtn').onclick=exportBackup;$('#profileAgentExportBtn').onclick=exportAgentProfile;
+$('#saveResumeBtn').onclick=()=>{profile.resumeText=$('#resumeText').value.trim();store.set('cp_profile',profile);try{localStorage.setItem('cp_profile_saved',new Date().toISOString())}catch(e){}renderProfilePage();toast('Resume text saved locally')};
+$('#clearResumeBtn').onclick=()=>{$('#resumeText').value='';profile.resumeText='';store.set('cp_profile',profile);toast('Resume text cleared')};
+$('#resumeFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;profile.resumeFileName=f.name;if(f.type==='text/plain'){profile.resumeText=await f.text();$('#resumeText').value=profile.resumeText}else{toast('PDF attached by filename. Paste its extracted text into the box for matching.')}store.set('cp_profile',profile);renderProfilePage();toast('Resume details updated locally');e.target.value=''};
+$('#refreshAgentBtn').onclick=renderAgent;
+$('#copyRecruiterBtn').onclick=async()=>{try{await navigator.clipboard.writeText($('#recruiterDraft').value);toast('Recruiter draft copied')}catch(e){$('#recruiterDraft').select();document.execCommand('copy');toast('Recruiter draft copied')}};
+$('#closeProfileBtn').onclick=()=>$('#profileDlg').close();
+$('#saveProfileBtn').onclick=saveProfile;
+$('#backupBtn').onclick=exportBackup;
+$('#exportBackupBtn').onclick=exportBackup;
+$('#exportAgentProfileBtn').onclick=exportAgentProfile;
+$('#importBackupFile').onchange=async e=>{const f=e.target.files[0];if(f)await importBackup(f);e.target.value=''};
+$('#closeAppBtn').onclick=()=>$('#applicationDlg').close();
+$('#copyCoverBtn').onclick=async()=>{try{await navigator.clipboard.writeText($('#coverDraft').value);toast('Cover letter copied')}catch(e){$('#coverDraft').select();document.execCommand('copy');toast('Cover letter copied')}};
+$('#openApplyBtn').onclick=()=>{if(!activeApplication)return;const u=safeUrl(activeApplication.application_url||activeApplication.url);if(u==='#'){toast('No safe application URL available');return}window.open(u,'_blank','noopener');state[activeApplication.id]='opened';store.set('cp_state',state);renderAll()};
+$('#markSubmittedBtn').onclick=()=>{if(!activeApplication)return;state[activeApplication.id]='applied';store.set('cp_state',state);$('#applicationDlg').close();renderAll();toast('Recorded as submitted — confirm only after the employer site shows success')};
+
+
+/* ---------- countdown to next top-of-hour scan ---------- */
+function tick(){
+  const n=new Date(),nx=new Date(n);nx.setMinutes(0,0,0);nx.setHours(n.getHours()+1);
+  const s=Math.round((nx-n)/1000),m=Math.floor(s/60);
+  $('#cd').textContent=String(m).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+  $('#prog').style.width=((3600-s)/3600*100)+'%';
+}
+tick();setInterval(tick,1000);
+setInterval(load,5*60*1000); // refresh data every 5 min while the page is open
+renderProfilePage();
+load();
+</script>
+</body>
+</html>
