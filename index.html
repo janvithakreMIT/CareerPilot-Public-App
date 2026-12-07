@@ -218,7 +218,7 @@ dialog input[type=text]{width:100%;padding:11px 12px;border-radius:12px;border:1
 <header>
   <div class="logo"><i>✦</i><div>CareerPilot<small>Career dashboard</small></div></div>
   <div class="spacer"></div>
-  <div class="pill"><span class="dot" id="dot"></span><span id="mode"><b>AGENT ONLINE</b></span></div>
+  <div class="pill"><span class="dot" id="dot"></span><span id="mode"><b>DASHBOARD READY</b></span></div>
   <div class="pill mono" id="updated">syncing…</div>
   <button class="btn" id="profileBtn" aria-label="Edit your profile">◉ My profile</button>
   <button class="btn" id="backupBtn" aria-label="Export your CareerPilot backup">⇩ Backup</button>
@@ -236,7 +236,7 @@ dialog input[type=text]{width:100%;padding:11px 12px;border-radius:12px;border:1
   <div class="glass hero-l">
     <div>
       <div class="pill" style="margin-bottom:16px">Add your profile to personalize job matching.</div>
-      <h1>Your job search,<br><span class="grad">on autopilot.</span></h1>
+      <h1>Your job search,<br><span class="grad">organized.</span></h1>
       <p style="margin-top:12px">Connect a jobs.json feed or load a JSON snapshot to explore job matches. This public dashboard does not run job scans; matching and application tracking stay in your browser.</p>
     </div>
     <div class="kpis">
@@ -329,7 +329,7 @@ dialog input[type=text]{width:100%;padding:11px 12px;border-radius:12px;border:1
   <div class="page-heading"><div><div class="eyebrow">YOUR CAREER IDENTITY</div><h1>Profile & <span class="grad">resume vault.</span></h1><p>Keep your career details in one place. The agent uses this saved information to score and tailor opportunities.</p></div><button class="btn go" id="editProfileFromPage">Edit profile</button></div>
   <div class="profile-layout"><article class="glass feature-card"><div class="profile-avatar" id="profileAvatar">CP</div><h2 id="profileDisplayName">Your name</h2><p id="profileDisplayHeadline" class="hint"></p><div class="profile-tags" id="profileDisplayRoles"></div><div class="profile-summary" id="profileDisplaySummary"></div><div class="profile-facts" id="profileDisplayFacts"></div></article>
   <article class="glass feature-card"><h3>Resume vault</h3><div class="resume-upload"><div class="upload-icon">⇧</div><div><b id="resumeFileLabel">No resume attached</b><p class="hint">Upload a PDF for reference and paste its text below for local matching.</p></div></div><label class="btn upload-btn">Choose resume PDF<input id="resumeFile" type="file" accept="application/pdf,.txt" hidden></label><label class="field full" style="margin-top:14px"><span>Resume text for matching</span><textarea id="resumeText" rows="9" placeholder="Paste your resume text here. This stays in this browser unless you export a backup."></textarea></label><div class="row"><button class="btn" id="clearResumeBtn">Clear resume text</button><button class="btn go" id="saveResumeBtn">Save resume details</button></div><p class="profile-note">Privacy: profile and resume text are stored in this browser's local storage. They are not sent to job boards by this dashboard. Avoid placing private resume data in a public GitHub repository.</p></article></div>
-  <div class="glass panel"><div class="section-head"><h3>Data portability</h3><div class="row" style="margin:0"><button class="btn" id="profileBackupBtn">Export backup</button><button class="btn" id="profileAgentExportBtn">Export agent profile</button></div></div><p class="hint">Use a backup to move your profile and application stages to another browser. Export agent profile to update the scheduled scanner's matching configuration.</p></div>
+  <div class="glass panel"><div class="section-head"><h3>Data portability</h3><div class="row" style="margin:0"><button class="btn" id="profileBackupBtn">Export backup</button><button class="btn" id="profileAgentExportBtn">Export agent profile</button></div></div><p class="hint">Use a backup to move your profile and application stages to another browser. Export an agent profile to configure your own job scanner.</p></div>
   <div class="glass panel" style="margin-top:16px"><div class="section-head"><div><div class="eyebrow">COMMUNITY</div><h3>Hired Together</h3><p class="hint">Opportunities are better shared. Connect with the CareerPilot community.</p></div><a class="btn go" href="https://t.me/boost/hiredtogether" target="_blank" rel="noopener noreferrer">Open Telegram ↗</a></div><p class="profile-note">Telegram destination: <span class="mono">t.me/boost/hiredtogether</span></p></div>
 </section>
 
@@ -575,7 +575,7 @@ function ring(s){const r=24,c=2*Math.PI*r;
   return `<div class="ring"><svg viewBox="0 0 58 58"><circle class="bg" cx="29" cy="29" r="${r}"/><circle class="fg" cx="29" cy="29" r="${r}" stroke="${col(s)}" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-s/100)}" style="filter:drop-shadow(0 0 5px ${col(s)})"/></svg><b class="mono" style="color:${col(s)}">${s}</b></div>`}
 function renderFeed(){
   const L=filtered();
-  if(!L.length){$('#feed').innerHTML='<div class="empty">No matching live jobs. Run the GitHub Action or check your jobs.json connection.<br>CareerPilot no longer fills this feed with fictional sample vacancies.</div>';return}
+  if(!L.length){$('#feed').innerHTML='<div class="empty">No matching live jobs. Connect your jobs.json feed or load a JSON snapshot in Data Source.<br>CareerPilot does not fill this feed with fictional sample vacancies.</div>';return}
   $('#feed').innerHTML=L.slice(0,80).map((j,i)=>{
     const st=stageOf(j),fresh=Date.now()-j.first_seen<3600e3*3,usable=linkUsable(j);
     const acts=st==='new'||st==='prepared'||st==='opened'
