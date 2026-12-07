@@ -216,7 +216,7 @@ dialog input[type=text]{width:100%;padding:11px 12px;border-radius:12px;border:1
 <div class="wrap">
 
 <header>
-  <div class="logo"><i>✦</i><div>CareerPilot<small>Autonomous job agent</small></div></div>
+  <div class="logo"><i>✦</i><div>CareerPilot<small>Career dashboard</small></div></div>
   <div class="spacer"></div>
   <div class="pill"><span class="dot" id="dot"></span><span id="mode"><b>AGENT ONLINE</b></span></div>
   <div class="pill mono" id="updated">syncing…</div>
@@ -235,14 +235,14 @@ dialog input[type=text]{width:100%;padding:11px 12px;border-radius:12px;border:1
 <section class="hero">
   <div class="glass hero-l">
     <div>
-      <div class="pill" style="margin-bottom:16px"><b>BA</b> · <b>Product</b> · <b>Project</b> roles · scanning hourly</div>
+      <div class="pill" style="margin-bottom:16px">Add your profile to personalize job matching.</div>
       <h1>Your job search,<br><span class="grad">on autopilot.</span></h1>
-      <p style="margin-top:12px">Your scheduled agent checks configured company career pages and job-alert sources, scores openings against your target roles, and surfaces promising opportunities here.</p>
+      <p style="margin-top:12px">Connect a jobs.json feed or load a JSON snapshot to explore job matches. This public dashboard does not run job scans; matching and application tracking stay in your browser.</p>
     </div>
     <div class="kpis">
-      <div class="kpi c1"><div class="n" data-count="scanned">0</div><div class="l">Jobs scanned</div></div>
+      <div class="kpi c1"><div class="n" data-count="scanned">0</div><div class="l">Jobs loaded</div></div>
       <div class="kpi c2"><div class="n" data-count="strong">0</div><div class="l">Strong matches</div></div>
-      <div class="kpi c3"><div class="n" data-count="emailed">0</div><div class="l">Auto-emailed</div></div>
+      <div class="kpi c3"><div class="n" data-count="prepared">0</div><div class="l">Prepared</div></div>
       <div class="kpi c4"><div class="n" data-count="applied">0</div><div class="l">Applied</div></div>
     </div>
   </div>
@@ -280,9 +280,8 @@ dialog input[type=text]{width:100%;padding:11px 12px;border-radius:12px;border:1
 
   <aside class="side">
     <div class="glass panel">
-      <h3>Next autonomous scan</h3>
-      <div class="next"><div class="big mono" id="cd">--:--</div><div style="color:var(--mute);font-size:12.5px">runs every hour,<br>no action from you</div></div>
-      <div class="prog"><i id="prog" style="width:0"></i></div>
+      <h3>Connect a job feed</h3>
+      <p class="hint">Use Data Source to add a public jobs.json URL or load a JSON snapshot. The dashboard does not run scans.</p>
     </div>
     <div class="glass panel">
       <h3>Pipeline</h3>
@@ -506,7 +505,7 @@ function ingest(d,isDemo){
   jobs.forEach(j=>{if(!state[j.id]&&j.application_status==='prepared')state[j.id]='prepared'});store.set('cp_state',state);
   meta={emailed_total:d.emailed_total||0,updated:d.updated};demo=!!isDemo;
   $('#dot').classList.toggle('demo',demo);
-  $('#mode').innerHTML=demo?'<b>DEMO DATA</b>':'<b>AGENT ONLINE</b>';
+  $('#mode').innerHTML=demo?'<b>DEMO DATA</b>':'<b>LIVE JOB FEED</b>';
   $('#updated').textContent=(demo?'DEMO PREVIEW · ':'last scan ')+(demo?'not live jobs':ago(new Date(d.updated)))+' · '+jobs.length+' jobs';
   renderAll();
 }
@@ -559,7 +558,7 @@ function filtered(){
   }).sort((a,b)=>b.first_seen-a.first_seen);
 }
 function renderKpis(){
-  const k={scanned:jobs.length,strong:jobs.filter(j=>j.score>=75).length,emailed:meta.emailed_total,
+  const k={scanned:jobs.length,strong:jobs.filter(j=>j.score>=75).length,prepared:jobs.filter(j=>stageOf(j)==='prepared').length,
            applied:jobs.filter(j=>['applied','interview','offer'].includes(stageOf(j))).length};
   document.querySelectorAll('[data-count]').forEach(e=>countUp(e,k[e.dataset.count]));
 }
@@ -619,7 +618,7 @@ function renderLog(){
   const t=d=>d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
   let h=`<div><span class="tm">[${t(new Date())}]</span> <span class="ok">✔</span> dashboard synced · ${jobs.length} jobs in memory</div>`;
   top.forEach(j=>{h+=`<div><span class="tm">[${t(j.first_seen)}]</span> ${j.score>=75?'<span class="hi">⚡ match</span>':'<span class="tm">· seen</span>'} ${esc(j.title)} @ ${esc(j.company||'?')} <span class="${j.score>=75?'ok':'tm'}">${j.score}%</span></div>`});
-  h+=`<div><span class="tm">[${t(new Date())}]</span> <span class="hi">▸</span> standing by for next scan<span class="cur"></span></div>`;
+  h+=`<div><span class="tm">[${t(new Date())}]</span> <span class="hi">▸</span> waiting for a job feed<span class="cur"></span></div>`;
   $('#term').innerHTML=h;
 }
 function renderAll(){renderKpis();renderTabs();renderChips();renderFeed();renderSide();renderRadar();renderLog()}
@@ -736,14 +735,6 @@ $('#openApplyBtn').onclick=()=>{if(!activeApplication)return;const u=safeUrl(act
 $('#markSubmittedBtn').onclick=()=>{if(!activeApplication)return;state[activeApplication.id]='applied';store.set('cp_state',state);$('#applicationDlg').close();renderAll();toast('Recorded as submitted — confirm only after the employer site shows success')};
 
 
-/* ---------- countdown to next top-of-hour scan ---------- */
-function tick(){
-  const n=new Date(),nx=new Date(n);nx.setMinutes(0,0,0);nx.setHours(n.getHours()+1);
-  const s=Math.round((nx-n)/1000),m=Math.floor(s/60);
-  $('#cd').textContent=String(m).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
-  $('#prog').style.width=((3600-s)/3600*100)+'%';
-}
-tick();setInterval(tick,1000);
 setInterval(load,5*60*1000); // refresh data every 5 min while the page is open
 renderProfilePage();
 load();
