@@ -109,6 +109,15 @@ button{font:inherit;color:inherit;cursor:pointer}
 input[type=range]{accent-color:var(--cyan);width:130px}
 .feed{display:flex;flex-direction:column;gap:10px;max-height:760px;overflow:auto;padding-right:4px}
 .feed::-webkit-scrollbar{width:6px}.feed::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
+.feed-diagnostics{margin:0 0 14px;padding:12px;border:1px solid var(--line);border-radius:13px;background:var(--panel2);font-size:11.5px}
+.feed-diagnostics h4{font-size:11px;letter-spacing:1.3px;text-transform:uppercase;color:var(--cyan);margin-bottom:8px}
+.feed-diagnostics-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 14px;color:var(--mute)}
+.feed-diagnostics-grid span{min-width:0;overflow-wrap:anywhere}
+.feed-diagnostics-grid b{color:var(--text);font-weight:500}
+.feed-diagnostics-error{color:var(--red)!important}
+.feed-diagnostics-actions{display:flex;align-items:center;gap:10px;margin-top:9px}
+.feed-diagnostics-actions .btn{padding:5px 10px;font-size:11px}
+@media(max-width:620px){.feed-diagnostics-grid{grid-template-columns:1fr}}
 .card{display:grid;grid-template-columns:62px 1fr auto;gap:14px;align-items:center;padding:14px;border-radius:16px;
   background:var(--panel2);border:1px solid var(--line);transition:.25s;animation:rise .5s both}
 .card:hover{transform:translateY(-2px);border-color:rgba(34,228,255,.5);box-shadow:0 8px 30px rgba(34,228,255,.12)}
@@ -276,6 +285,23 @@ dialog input[type=text]{width:100%;padding:11px 12px;border-radius:12px;border:1
       <label class="range">Min fit <input type="range" id="min" min="0" max="95" step="5" value="0"><b class="mono" id="minv">0</b></label>
     </div>
     <div class="toolbar" id="chips" aria-label="Source filter"></div>
+    <section class="feed-diagnostics" aria-live="polite" aria-label="Feed diagnostics">
+      <h4>Feed diagnostics</h4>
+      <div class="feed-diagnostics-grid">
+        <span>Feed URL: <b class="mono" id="feedDiagUrl">Loading…</b></span>
+        <span>Connection: <b id="feedDiagStatus">Starting</b></span>
+        <span>HTTP status: <b id="feedDiagHttp">—</b></span>
+        <span>Last successful fetch: <b id="feedDiagSuccess">—</b></span>
+        <span>Jobs received: <b id="feedDiagReceived">0</b></span>
+        <span>Jobs parsed: <b id="feedDiagParsed">0</b></span>
+        <span>After filtering: <b id="feedDiagFiltered">0</b></span>
+        <span>Rendered: <b id="feedDiagRendered">0</b></span>
+      </div>
+      <div class="feed-diagnostics-actions">
+        <button class="btn" type="button" data-feed-retry aria-label="Retry jobs feed">Retry Feed</button>
+        <span id="feedDiagError" role="status">No errors</span>
+      </div>
+    </section>
     <div class="feed" id="feed" aria-live="polite" aria-busy="false"></div>
   </div>
 
@@ -404,6 +430,11 @@ cfg.communityUrl=cfg.communityUrl||'https://t.me/boost/hiredtogether';
 let jobs=[], meta={updated:null}, demo=false, feedState='loading', feedError='';
 let view='inbox', minScore=0, src='all', q='';
 let activeApplication=null;
+let feedRequestId=0;
+const feedDiagnostics={
+  url:CareerPilotFeed.resolveFeedUrl(cfg.url),status:'Starting',httpStatus:'—',
+  lastSuccess:'—',received:0,parsed:0,filtered:0,rendered:0,error:''
+};
 
 const col=s=>s>=85?'var(--green)':s>=70?'var(--cyan)':'var(--violet)';
 const stageOf=j=>state[j.id]||'new';
@@ -499,43 +530,139 @@ async function importBackup(file){
 }
 
 /* ---------- load ---------- */
-async function fetchJson(url){
-  return CareerPilotFeed.fetchFeed(url||CareerPilotFeed.DEFAULT_FEED_URL);
+function diagnosticUrl(value){
+  try{
+    const url=new URL(value);
+    return `${url.origin}${url.pathname}`;
+  }catch(e){return '(unavailable)'}
 }
-function ingest(d,isDemo){
-  if(isDemo){feedState='loaded';feedError=''}
-  jobs=(d.jobs||[]).filter(j=>/^https?:\/\//i.test(j.application_url||j.url||'')&&!/example\.(com|org)|localhost/i.test(j.application_url||j.url||'')).map(j=>({...j,first_seen:parseTs(j.first_seen)}));
-  jobs.forEach(j=>{if(!state[j.id]&&j.application_status==='prepared')state[j.id]='prepared'});store.set('cp_state',state);
-  meta={updated:d.updated};demo=!!isDemo;
+function redactDiagnosticText(value){
+  return String(value||'').replace(/https?:\/\/[^\s"'<>]+/g,url=>diagnosticUrl(url));
+}
+function updateFeedDiagnostics(){
+  $('#feedDiagUrl').textContent=diagnosticUrl(feedDiagnostics.url);
+  $('#feedDiagStatus').textContent=feedDiagnostics.status;
+  $('#feedDiagHttp').textContent=feedDiagnostics.httpStatus;
+  $('#feedDiagSuccess').textContent=feedDiagnostics.lastSuccess;
+  $('#feedDiagReceived').textContent=String(feedDiagnostics.received);
+  $('#feedDiagParsed').textContent=String(feedDiagnostics.parsed);
+  $('#feedDiagFiltered').textContent=String(feedDiagnostics.filtered);
+  $('#feedDiagRendered').textContent=String(feedDiagnostics.rendered);
+  const error=$('#feedDiagError');
+  error.textContent=feedDiagnostics.error||'No errors';
+  error.classList.toggle('feed-diagnostics-error',!!feedDiagnostics.error);
+}
+async function fetchJson(url,callbacks){
+  return CareerPilotFeed.fetchFeed(url||CareerPilotFeed.DEFAULT_FEED_URL,undefined,callbacks);
+}
+function ingest(d,isDemo,origin='feed'){
+  const normalized=CareerPilotFeed.normalizeJobRecords(d?.jobs);
+  jobs=normalized.jobs.map(job=>{
+    const safeJobUrl=safeUrl(job.url);
+    const safeApplicationUrl=safeUrl(job.application_url||job.url);
+    return {
+      ...job,
+      url:safeJobUrl==='#'?'':safeJobUrl,
+      application_url:safeApplicationUrl==='#'?'':safeApplicationUrl,
+      first_seen:parseTs(job.first_seen)
+    };
+  });
+  feedDiagnostics.received=normalized.received;
+  feedDiagnostics.parsed=jobs.length;
+  feedDiagnostics.filtered=0;
+  feedDiagnostics.rendered=0;
+  feedDiagnostics.error=normalized.skipped
+    ? `${normalized.skipped} malformed record${normalized.skipped===1?' was':'s were'} skipped; ${jobs.length?'remaining jobs are shown.':'no usable jobs remain.'}`
+    : '';
+  feedState=jobs.length?'loaded':'empty';
+  feedError='';
+  if(origin==='feed'){
+    feedDiagnostics.status=jobs.length?'Connected':normalized.received?'No valid job records':'Feed is empty';
+    feedDiagnostics.lastSuccess=new Date().toLocaleString();
+  }else{
+    feedDiagnostics.status=origin==='demo'?'Demo preview':'Local JSON loaded';
+    feedDiagnostics.httpStatus='—';
+  }
+  jobs.forEach(j=>{if(!state[j.id]&&j.application_status==='prepared')state[j.id]='prepared'});
+  store.set('cp_state',state);
+  meta={updated:d.updated||new Date().toISOString()};
+  demo=!!isDemo;
   $('#dot').classList.toggle('demo',demo);
-  $('#mode').innerHTML=demo?'<b>DEMO DATA</b>':'<b>LIVE JOB FEED</b>';
-  $('#updated').textContent=(demo?'DEMO PREVIEW · ':'last scan ')+(demo?'not live jobs':ago(new Date(d.updated)))+' · '+jobs.length+' jobs';
+  $('#mode').innerHTML=demo?'<b>DEMO DATA</b>':origin==='feed'?'<b>LIVE JOB FEED</b>':'<b>LOCAL JOB DATA</b>';
+  const updatedAt=new Date(meta.updated);
+  $('#updated').textContent=(demo?'DEMO PREVIEW · ':origin==='feed'?'last scan ':'local data · ')+(demo?'not live jobs':ago(updatedAt))+' · '+jobs.length+' jobs';
+  updateFeedDiagnostics();
   renderAll();
 }
-function parseTs(s){if(!s)return new Date();const t=/Z|[+-]\d\d:?\d\d$/.test(s)?s:s.replace(' ','T')+'Z';const d=new Date(t);return isNaN(d)?new Date():d}
+function parseTs(value){
+  if(typeof value==='number'){
+    const date=new Date(value);
+    return Number.isNaN(date.getTime())?new Date():date;
+  }
+  if(typeof value!=='string'||!value.trim())return new Date();
+  const trimmed=value.trim();
+  const timestamp=/Z|[+-]\d\d:?\d\d$/i.test(trimmed)?trimmed:trimmed.replace(' ','T')+'Z';
+  const date=new Date(timestamp);
+  return Number.isNaN(date.getTime())?new Date():date;
+}
 async function load(){
+  const requestId=++feedRequestId;
   const source=CareerPilotFeed.resolveFeedUrl(cfg.url);
-  feedState='loading';feedError='';
+  const safeSource=diagnosticUrl(source);
+  feedDiagnostics.url=source;
+  feedDiagnostics.status=jobs.length?'Refreshing':'Connecting';
+  feedDiagnostics.httpStatus='Pending';
+  feedDiagnostics.error='';
+  feedError='';
+  feedState='loading';
+  console.info('[CareerPilot feed] Fetch started',{url:safeSource});
+  updateFeedDiagnostics();
   $('#feed').setAttribute('aria-busy','true');
-  $('#mode').innerHTML='<b>LOADING LIVE JOB FEED</b>';
-  $('#updated').textContent='fetching jobs…';
+  $('#mode').innerHTML=jobs.length?'<b>REFRESHING LIVE JOB FEED</b>':'<b>LOADING LIVE JOB FEED</b>';
+  if(!jobs.length)$('#updated').textContent='fetching jobs…';
   renderFeed();
   try{
-    const data=await fetchJson(source);
-    feedState=data.jobs.length?'loaded':'empty';
-    ingest(data,false);
-    $('#updated').title='Source: '+source;
+    const data=await fetchJson(source,{
+      onResponse:response=>{
+        if(requestId!==feedRequestId)return;
+        feedDiagnostics.httpStatus=String(response.status);
+        console.info('[CareerPilot feed] HTTP response',{
+          status:response.status,ok:response.ok,contentType:response.contentType
+        });
+        updateFeedDiagnostics();
+      },
+      onParsed:structure=>{
+        if(requestId!==feedRequestId)return;
+        if(Number.isInteger(structure.jobsCount))feedDiagnostics.received=structure.jobsCount;
+        console.info('[CareerPilot feed] Parsed response structure',structure);
+        updateFeedDiagnostics();
+      }
+    });
+    if(requestId!==feedRequestId)return;
+    ingest(data,false,'feed');
+    $('#updated').title='Source: '+safeSource;
     $('#mode').innerHTML=feedState==='empty'?'<b>LIVE FEED · NO JOBS</b>':'<b>LIVE JOB FEED</b>';
   }catch(e){
-    feedState='error';feedError=e.message;
-    ingest({updated:new Date().toISOString(),emailed_total:0,jobs:[]},false);
-    $('#mode').innerHTML='<b>WAITING FOR LIVE FEED</b>';
-    $('#updated').textContent='no live feed';
-    $('#updated').title='Could not load '+source+': '+e.message+' · Demo data is not substituted automatically.';
-    toast('Live jobs feed unavailable. Check Data source.');
+    if(requestId!==feedRequestId)return;
+    const message=e?.name==='AbortError'
+      ?'The feed request timed out after 15 seconds. Check your connection and retry.'
+      :redactDiagnosticText(e?.message||String(e));
+    feedState=jobs.length?'stale':'error';
+    feedError=message;
+    feedDiagnostics.status=jobs.length?'Refresh failed; showing previous jobs':'Request failed';
+    feedDiagnostics.error=message;
+    $('#mode').innerHTML=jobs.length?'<b>FEED STALE · LAST SUCCESS SHOWN</b>':'<b>WAITING FOR LIVE FEED</b>';
+    $('#updated').textContent=jobs.length?'showing previous feed':'no live feed';
+    $('#updated').title=`Could not load ${safeSource}: ${message}`;
+    const stack=redactDiagnosticText(e?.stack||'');
+    console.error('[CareerPilot feed] Load failed',{url:safeSource,status:feedDiagnostics.httpStatus,error:message,stack});
+    toast(`Live jobs feed failed: ${message}`);
+    renderAll();
   }finally{
-    $('#feed').setAttribute('aria-busy','false');
-    renderFeed();
+    if(requestId===feedRequestId){
+      $('#feed').setAttribute('aria-busy','false');
+      renderFeed();
+    }
   }
 }
 
@@ -580,22 +707,44 @@ function renderChips(){
 }
 function ring(s){const r=24,c=2*Math.PI*r;
   return `<div class="ring"><svg viewBox="0 0 58 58"><circle class="bg" cx="29" cy="29" r="${r}"/><circle class="fg" cx="29" cy="29" r="${r}" stroke="${col(s)}" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-s/100)}" style="filter:drop-shadow(0 0 5px ${col(s)})"/></svg><b class="mono" style="color:${col(s)}">${s}</b></div>`}
+function recordRender(filteredCount,renderedCount){
+  feedDiagnostics.filtered=filteredCount;
+  feedDiagnostics.rendered=renderedCount;
+  updateFeedDiagnostics();
+  console.info('[CareerPilot feed] Render result',{
+    received:feedDiagnostics.received,parsed:feedDiagnostics.parsed,
+    filtered:filteredCount,rendered:renderedCount
+  });
+}
 function renderFeed(){
-  if(feedState==='loading'){
+  if(feedState==='loading'&&!jobs.length){
     $('#feed').innerHTML='<div class="empty" role="status">Loading the latest public job feed…</div>';
+    recordRender(0,0);
     return;
   }
-  if(feedState==='error'){
+  if(feedState==='error'&&!jobs.length){
     $('#feed').innerHTML=`<div class="empty" role="alert">Could not load the public job feed: ${esc(feedError)}.<br><button class="btn" data-feed-retry>Retry</button></div>`;
+    recordRender(0,0);
     return;
   }
   if(!jobs.length){
-    $('#feed').innerHTML='<div class="empty">The public feed is available, but no jobs were returned. Check back after the next scanner run.</div>';
+    const message=feedDiagnostics.received
+      ?`The feed returned ${feedDiagnostics.received} record${feedDiagnostics.received===1?'':'s'}, but none could be normalized. See feed diagnostics for details.`
+      :'The public feed is available, but no jobs were returned. Check back after the next scanner run.';
+    $('#feed').innerHTML=`<div class="empty">${esc(message)}</div>`;
+    recordRender(0,0);
     return;
   }
   const L=filtered();
-  if(!L.length){$('#feed').innerHTML='<div class="empty">No jobs match the current filters. Adjust your search or fit threshold to see more listings.</div>';return}
-  $('#feed').innerHTML=L.slice(0,80).map((j,i)=>{
+  if(!L.length){
+    const stale=feedState==='stale'?`<div class="empty" role="alert">Feed refresh failed: ${esc(feedError)}. Showing previously loaded jobs.</div>`:'';
+    $('#feed').innerHTML=stale+'<div class="empty">No jobs match the current filters. Adjust your search or fit threshold to see more listings.</div>';
+    recordRender(0,0);
+    return;
+  }
+  const visible=L.slice(0,80);
+  const stale=feedState==='stale'?`<div class="empty" role="alert">Feed refresh failed: ${esc(feedError)}. Showing previously loaded jobs.</div>`:'';
+  $('#feed').innerHTML=stale+visible.map((j,i)=>{
     const st=stageOf(j),score=jobScore(j),fresh=Date.now()-j.first_seen<3600e3*3,usable=linkUsable(j);
     const posted=j.posted_at||j.posted_date||j.posted;
     const description=String(j.description||'').trim();
@@ -610,6 +759,7 @@ function renderFeed(){
       <span class="tag src" style="color:${srcCol(j.source)}">${esc(j.source||'source n/a')}</span>${linkBadge(j)}${fresh?'<span class="tag new">NEW</span>':''}<span class="mono">${posted?'Posted '+esc(posted):'Seen '+ago(j.first_seen)}</span>${j.salary||j.salary_range?`<span class="tag">${esc(j.salary||j.salary_range)}</span>`:''}</div>
       ${description?`<div class="job-description">${esc(description.slice(0,700))}</div>`:''}</div>
       <div class="acts">${acts}</div></article>`}).join('');
+  recordRender(L.length,visible.length);
 }
 function renderSide(){
   const cnt=s=>jobs.filter(j=>stageOf(j)===s).length;
@@ -729,12 +879,15 @@ addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement.tagName!==
 $('#settingsBtn').onclick=()=>{$('#url').value=CareerPilotFeed.resolveFeedUrl(cfg.url);$('#communityUrl').value=cfg.communityUrl||'https://t.me/boost/hiredtogether';$('#dlg').showModal()};
 $('#saveBtn').onclick=async()=>{
   cfg=CareerPilotFeed.normalizeFeedConfig({url:$('#url').value.trim(),communityUrl:$('#communityUrl').value.trim()});store.set('cp_cfg',cfg);$('#dlg').close();
-  await load();toast(demo?'Could not connect; showing demo data':'Connected to jobs.json');
+  await load();
+  if(feedState==='loaded')toast(`Connected · ${jobs.length} jobs loaded`);
+  else if(feedState==='empty')toast(feedDiagnostics.error||'Feed connected, but no valid jobs were found');
+  else toast(`Could not connect: ${feedError}`);
 };
-$('#demoBtn').onclick=()=>{$('#dlg').close();ingest(demoData(),true);toast('Demo preview only — sample links are not real vacancies')};
+$('#demoBtn').onclick=()=>{$('#dlg').close();ingest(demoData(),true,'demo');toast('Demo preview only — sample links are not real vacancies')};
 $('#file').onchange=async e=>{
   const f=e.target.files[0];if(!f)return;
-  try{const data=JSON.parse(await f.text());if(!Array.isArray(data.jobs))throw new Error('Missing jobs array');feedState=data.jobs.length?'loaded':'empty';ingest(data,false);$('#dlg').close();toast('Loaded '+f.name)}
+  try{const data=JSON.parse(await f.text());if(!Array.isArray(data.jobs))throw new Error('Missing jobs array');ingest(data,false,'file');$('#dlg').close();toast('Loaded '+f.name)}
   catch(x){toast('That file is not valid CareerPilot JSON')}
   e.target.value='';
 };

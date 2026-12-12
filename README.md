@@ -15,6 +15,10 @@ job-agent configuration, or application database.
 
 All published listings appear by default, including jobs with a low local fit score.
 Visitors can raise the minimum-fit filter after setting up a profile.
+The dashboard's **Feed diagnostics** panel reports the selected feed, HTTP status,
+received/parsed/filtered/rendered counts, last successful fetch, and any actionable
+error. Use **Retry Feed** to make a fresh request; diagnostics never include profile
+data or URL query parameters.
 
 Profile details, resume text, and application stages are stored locally in the browser. Do not enter credentials, passwords, one-time codes, or other sensitive information.
 
