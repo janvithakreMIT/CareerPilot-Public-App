@@ -395,7 +395,10 @@ const safeUrl=u=>{try{const x=new URL(u);return ['http:','https:'].includes(x.pr
 const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}},
              set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
-let state=store.get('cp_state',{}), cfg=store.get('cp_cfg',{url:'',communityUrl:'https://t.me/boost/hiredtogether'});
+let state=store.get('cp_state',{});
+const savedConfig=store.get('cp_cfg',{url:'',communityUrl:'https://t.me/boost/hiredtogether'});
+let cfg=CareerPilotFeed.normalizeFeedConfig(savedConfig);
+if(cfg.url!==savedConfig.url)store.set('cp_cfg',cfg);
 cfg.communityUrl=cfg.communityUrl||'https://t.me/boost/hiredtogether';
 let jobs=[], meta={updated:null}, demo=false, feedState='loading', feedError='';
 let view='inbox', minScore=60, src='all', q='';
@@ -489,7 +492,7 @@ async function importBackup(file){
     if(data.app!=='CareerPilot')throw new Error('This is not a CareerPilot backup');
     if(data.profile){profile={...DEFAULT_PROFILE,...data.profile};store.set('cp_profile',profile)}
     if(data.state&&typeof data.state==='object'){state=data.state;store.set('cp_state',state)}
-    if(data.config&&typeof data.config.url==='string'){cfg={url:data.config.url,communityUrl:data.config.communityUrl||''};store.set('cp_cfg',cfg)}
+    if(data.config&&typeof data.config.url==='string'){cfg=CareerPilotFeed.normalizeFeedConfig({url:data.config.url,communityUrl:data.config.communityUrl||''});store.set('cp_cfg',cfg)}
     fillProfileForm();renderAll();toast('Backup restored');
   }catch(e){toast('Could not import backup: '+e.message)}
 }
@@ -510,7 +513,7 @@ function ingest(d,isDemo){
 }
 function parseTs(s){if(!s)return new Date();const t=/Z|[+-]\d\d:?\d\d$/.test(s)?s:s.replace(' ','T')+'Z';const d=new Date(t);return isNaN(d)?new Date():d}
 async function load(){
-  const source=cfg.url||CareerPilotFeed.DEFAULT_FEED_URL;
+  const source=CareerPilotFeed.resolveFeedUrl(cfg.url);
   feedState='loading';feedError='';
   $('#feed').setAttribute('aria-busy','true');
   $('#mode').innerHTML='<b>LOADING LIVE JOB FEED</b>';
@@ -730,9 +733,9 @@ document.addEventListener('click',e=>{
 $('#q').addEventListener('input',e=>{q=e.target.value;renderFeed()});
 $('#min').addEventListener('input',e=>{minScore=+e.target.value;$('#minv').textContent=minScore;renderFeed();renderRadar()});
 addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement.tagName!=='INPUT'){e.preventDefault();$('#q').focus()}});
-$('#settingsBtn').onclick=()=>{$('#url').value=cfg.url||CareerPilotFeed.DEFAULT_FEED_URL;$('#communityUrl').value=cfg.communityUrl||'https://t.me/boost/hiredtogether';$('#dlg').showModal()};
+$('#settingsBtn').onclick=()=>{$('#url').value=CareerPilotFeed.resolveFeedUrl(cfg.url);$('#communityUrl').value=cfg.communityUrl||'https://t.me/boost/hiredtogether';$('#dlg').showModal()};
 $('#saveBtn').onclick=async()=>{
-  cfg={url:$('#url').value.trim(),communityUrl:$('#communityUrl').value.trim()};store.set('cp_cfg',cfg);$('#dlg').close();
+  cfg=CareerPilotFeed.normalizeFeedConfig({url:$('#url').value.trim(),communityUrl:$('#communityUrl').value.trim()});store.set('cp_cfg',cfg);$('#dlg').close();
   await load();toast(demo?'Could not connect; showing demo data':'Connected to jobs.json');
 };
 $('#demoBtn').onclick=()=>{$('#dlg').close();ingest(demoData(),true);toast('Demo preview only — sample links are not real vacancies')};
