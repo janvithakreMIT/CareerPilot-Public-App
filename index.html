@@ -273,7 +273,7 @@ dialog input[type=text]{width:100%;padding:11px 12px;border-radius:12px;border:1
     </div>
     <div class="toolbar">
       <label class="search"><span aria-hidden="true">⌕</span><input id="q" placeholder="Search title, company, city…" aria-label="Search jobs"><kbd>/</kbd></label>
-      <label class="range">Min fit <input type="range" id="min" min="0" max="95" step="5" value="60"><b class="mono" id="minv">60</b></label>
+      <label class="range">Min fit <input type="range" id="min" min="0" max="95" step="5" value="0"><b class="mono" id="minv">0</b></label>
     </div>
     <div class="toolbar" id="chips" aria-label="Source filter"></div>
     <div class="feed" id="feed" aria-live="polite" aria-busy="false"></div>
@@ -388,6 +388,7 @@ dialog input[type=text]{width:100%;padding:11px 12px;border-radius:12px;border:1
 <div class="toast" id="toast" role="status"></div>
 
 <script src="./feed-loader.js"></script>
+<script src="./dashboard-filter.js"></script>
 <script>
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -401,7 +402,7 @@ let cfg=CareerPilotFeed.normalizeFeedConfig(savedConfig);
 if(cfg.url!==savedConfig.url)store.set('cp_cfg',cfg);
 cfg.communityUrl=cfg.communityUrl||'https://t.me/boost/hiredtogether';
 let jobs=[], meta={updated:null}, demo=false, feedState='loading', feedError='';
-let view='inbox', minScore=60, src='all', q='';
+let view='inbox', minScore=0, src='all', q='';
 let activeApplication=null;
 
 const col=s=>s>=85?'var(--green)':s>=70?'var(--cyan)':'var(--violet)';
@@ -560,15 +561,7 @@ function openApplicationDraft(id){
 
 /* ---------- render ---------- */
 function filtered(){
-  const ql=q.toLowerCase();
-  return jobs.filter(j=>{
-    const st=stageOf(j);
-    if(view==='inbox'?st!=='new':view!=='all'&&st!==view)return false;
-    if(jobScore(j)<minScore)return false;
-    if(src!=='all'&&j.source!==src)return false;
-    if(ql&&!(`${j.title} ${j.company} ${j.location}`.toLowerCase().includes(ql)))return false;
-    return true;
-  }).sort((a,b)=>b.first_seen-a.first_seen);
+  return CareerPilotFilter.filterJobs(jobs,{view,minScore,source:src,query:q,stageOf,scoreFor:jobScore});
 }
 function jobScore(j){return Number.isFinite(Number(j.score))?Number(j.score):jobAnalysis(j).score}
 function renderKpis(){
