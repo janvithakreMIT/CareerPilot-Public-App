@@ -4,7 +4,13 @@ This is the public, read-only static dashboard. Visitors can use its career-plan
 
 ## Use the dashboard
 
-Open the published GitHub Pages site. Add your own profile in **Profile & Resume** and connect a `jobs.json` feed in **Data Source** if you have one. This public site does not include anyone's private profile, job-agent configuration, job feed, or application database.
+Open the published GitHub Pages site. The dashboard automatically reads the sanitized
+public feed at
+`https://raw.githubusercontent.com/janvithakreMIT/CareerPilot-Public-App/main/jobs.json`;
+no GitHub account or manual feed configuration is required. Add your own profile in
+**Profile & Resume**. The public repository contains only public job listings and
+dashboard assets, never the private scanner profile, job-agent configuration, or
+application database.
 
 Profile details, resume text, and application stages are stored locally in the browser. Do not enter credentials, passwords, one-time codes, or other sensitive information.
 
