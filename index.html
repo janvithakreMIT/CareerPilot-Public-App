@@ -125,6 +125,7 @@ input[type=range]{accent-color:var(--cyan);width:130px}
 .tag{padding:2px 9px;border-radius:999px;border:1px solid var(--line);font-size:11px}
 .tag.new{color:var(--green);border-color:rgba(61,255,166,.4);background:rgba(61,255,166,.08)}
 .tag.src{color:var(--cyan)}
+.job-description{margin-top:8px;color:#c6ccef;font-size:12px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .acts{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
 .acts .btn{padding:6px 11px;font-size:12.5px}
 .btn.go{background:linear-gradient(135deg,rgba(34,228,255,.2),rgba(139,92,246,.25));border-color:rgba(34,228,255,.45)}
@@ -237,7 +238,7 @@ dialog input[type=text]{width:100%;padding:11px 12px;border-radius:12px;border:1
     <div>
       <div class="pill" style="margin-bottom:16px">Add your profile to personalize job matching.</div>
       <h1>Your job search,<br><span class="grad">organized.</span></h1>
-      <p style="margin-top:12px">Connect a jobs.json feed or load a JSON snapshot to explore job matches. This public dashboard does not run job scans; matching and application tracking stay in your browser.</p>
+      <p style="margin-top:12px">Browse current jobs from CareerPilot's public feed. Matching and application tracking stay in your browser; the dashboard never submits applications.</p>
     </div>
     <div class="kpis">
       <div class="kpi c1"><div class="n" data-count="scanned">0</div><div class="l">Jobs loaded</div></div>
@@ -280,8 +281,8 @@ dialog input[type=text]{width:100%;padding:11px 12px;border-radius:12px;border:1
 
   <aside class="side">
     <div class="glass panel">
-      <h3>Connect a job feed</h3>
-      <p class="hint">Use Data Source to add a public jobs.json URL or load a JSON snapshot. The dashboard does not run scans.</p>
+      <h3>Public job feed</h3>
+      <p class="hint">The published jobs.json feed loads automatically. Visitors do not need a GitHub account or write access.</p>
     </div>
     <div class="glass panel">
       <h3>Pipeline</h3>
@@ -335,7 +336,7 @@ dialog input[type=text]{width:100%;padding:11px 12px;border-radius:12px;border:1
 
 <dialog id="dlg">
   <div class="dialog-head"><div><h2>Connect your job data</h2>
-  <p class="hint">CareerPilot reads the <span class="mono">jobs.json</span> file produced by your GitHub Action. Use a public raw-file URL, or load a JSON snapshot manually.</p></div></div>
+  <p class="hint">CareerPilot loads the public <span class="mono">jobs.json</span> feed by default. You can enter another public feed or load a JSON snapshot manually.</p></div></div>
   <div class="field full"><label for="url">Public jobs.json URL</label><input type="text" id="url" placeholder="https://raw.githubusercontent.com/you/repo/main/jobs.json" aria-label="jobs.json URL"></div>
   <div class="field full"><label for="communityUrl">Telegram community link</label><input type="url" id="communityUrl" value="https://t.me/boost/hiredtogether" placeholder="https://t.me/your-community"></div>
   <div class="profile-note">Security: this dashboard is a browser app. Do not paste GitHub tokens, passwords, or API keys here. For a private repository, use a safe authenticated hosting/proxy setup rather than storing a token in browser storage.</div>
@@ -386,6 +387,7 @@ dialog input[type=text]{width:100%;padding:11px 12px;border-radius:12px;border:1
 </dialog>
 <div class="toast" id="toast" role="status"></div>
 
+<script src="./feed-loader.js"></script>
 <script>
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -395,7 +397,7 @@ const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v??
 
 let state=store.get('cp_state',{}), cfg=store.get('cp_cfg',{url:'',communityUrl:'https://t.me/boost/hiredtogether'});
 cfg.communityUrl=cfg.communityUrl||'https://t.me/boost/hiredtogether';
-let jobs=[], meta={emailed_total:0,updated:null}, demo=false;
+let jobs=[], meta={updated:null}, demo=false, feedState='loading', feedError='';
 let view='inbox', minScore=60, src='all', q='';
 let activeApplication=null;
 
@@ -494,16 +496,13 @@ async function importBackup(file){
 
 /* ---------- load ---------- */
 async function fetchJson(url){
-  const r=await fetch(url+(url.includes('?')?'&':'?')+'t='+Date.now(),{cache:'no-store'});
-  if(!r.ok)throw new Error('HTTP '+r.status);
-  const data=await r.json();
-  if(!data || !Array.isArray(data.jobs))throw new Error('Invalid jobs.json format');
-  return data;
+  return CareerPilotFeed.fetchFeed(url||CareerPilotFeed.DEFAULT_FEED_URL);
 }
 function ingest(d,isDemo){
+  if(isDemo){feedState='loaded';feedError=''}
   jobs=(d.jobs||[]).filter(j=>/^https?:\/\//i.test(j.application_url||j.url||'')&&!/example\.(com|org)|localhost/i.test(j.application_url||j.url||'')).map(j=>({...j,first_seen:parseTs(j.first_seen)}));
   jobs.forEach(j=>{if(!state[j.id]&&j.application_status==='prepared')state[j.id]='prepared'});store.set('cp_state',state);
-  meta={emailed_total:d.emailed_total||0,updated:d.updated};demo=!!isDemo;
+  meta={updated:d.updated};demo=!!isDemo;
   $('#dot').classList.toggle('demo',demo);
   $('#mode').innerHTML=demo?'<b>DEMO DATA</b>':'<b>LIVE JOB FEED</b>';
   $('#updated').textContent=(demo?'DEMO PREVIEW · ':'last scan ')+(demo?'not live jobs':ago(new Date(d.updated)))+' · '+jobs.length+' jobs';
@@ -511,17 +510,28 @@ function ingest(d,isDemo){
 }
 function parseTs(s){if(!s)return new Date();const t=/Z|[+-]\d\d:?\d\d$/.test(s)?s:s.replace(' ','T')+'Z';const d=new Date(t);return isNaN(d)?new Date():d}
 async function load(){
-  const source=cfg.url||'jobs.json';
+  const source=cfg.url||CareerPilotFeed.DEFAULT_FEED_URL;
+  feedState='loading';feedError='';
+  $('#feed').setAttribute('aria-busy','true');
+  $('#mode').innerHTML='<b>LOADING LIVE JOB FEED</b>';
+  $('#updated').textContent='fetching jobs…';
+  renderFeed();
   try{
     const data=await fetchJson(source);
+    feedState=data.jobs.length?'loaded':'empty';
     ingest(data,false);
     $('#updated').title='Source: '+source;
+    $('#mode').innerHTML=feedState==='empty'?'<b>LIVE FEED · NO JOBS</b>':'<b>LIVE JOB FEED</b>';
   }catch(e){
+    feedState='error';feedError=e.message;
     ingest({updated:new Date().toISOString(),emailed_total:0,jobs:[]},false);
     $('#mode').innerHTML='<b>WAITING FOR LIVE FEED</b>';
     $('#updated').textContent='no live feed';
     $('#updated').title='Could not load '+source+': '+e.message+' · Demo data is not substituted automatically.';
     toast('Live jobs feed unavailable. Check Data source.');
+  }finally{
+    $('#feed').setAttribute('aria-busy','false');
+    renderFeed();
   }
 }
 
@@ -539,7 +549,7 @@ function linkBadge(j){if(j.url_verified===true||j.url_verified===1)return '<span
 function openApplicationDraft(id){
   const j=jobs.find(x=>x.id===id);if(!j)return;activeApplication=j;
   $('#appTitle').textContent=j.title+' · '+(j.company||'Company');
-  $('#appMeta').textContent=(j.location||'Location not specified')+' · Match '+j.score+'% · '+j.source;
+  $('#appMeta').textContent=(j.location||'Location not specified')+' · Match '+jobScore(j)+'% · '+j.source;
   $('#appVerification').textContent=(j.url_verified?'Application URL was HTTP-verified on the last scan. ':'Listing was returned by the configured source, but the destination could not be fully HTTP-verified. ')+(j.verification_status||'Status unavailable');
   const draft=j.application_draft||('Dear Hiring Team,\n\nI am interested in the '+j.title+' opportunity'+(j.company?' at '+j.company:'')+'.\n\n'+(profile.summary||profile.headline||'I bring relevant experience and a strong interest in this role.')+'\n\nI would welcome the opportunity to discuss how my experience can contribute to your team.\n\nRegards,\n'+(profile.name||'Candidate'));
   $('#coverDraft').value=draft;$('#applicationDlg').showModal();
@@ -551,14 +561,15 @@ function filtered(){
   return jobs.filter(j=>{
     const st=stageOf(j);
     if(view==='inbox'?st!=='new':view!=='all'&&st!==view)return false;
-    if(j.score<minScore)return false;
+    if(jobScore(j)<minScore)return false;
     if(src!=='all'&&j.source!==src)return false;
     if(ql&&!(`${j.title} ${j.company} ${j.location}`.toLowerCase().includes(ql)))return false;
     return true;
   }).sort((a,b)=>b.first_seen-a.first_seen);
 }
+function jobScore(j){return Number.isFinite(Number(j.score))?Number(j.score):jobAnalysis(j).score}
 function renderKpis(){
-  const k={scanned:jobs.length,strong:jobs.filter(j=>j.score>=75).length,prepared:jobs.filter(j=>stageOf(j)==='prepared').length,
+  const k={scanned:jobs.length,strong:jobs.filter(j=>jobScore(j)>=75).length,prepared:jobs.filter(j=>stageOf(j)==='prepared').length,
            applied:jobs.filter(j=>['applied','interview','offer'].includes(stageOf(j))).length};
   document.querySelectorAll('[data-count]').forEach(e=>countUp(e,k[e.dataset.count]));
 }
@@ -574,19 +585,34 @@ function renderChips(){
 function ring(s){const r=24,c=2*Math.PI*r;
   return `<div class="ring"><svg viewBox="0 0 58 58"><circle class="bg" cx="29" cy="29" r="${r}"/><circle class="fg" cx="29" cy="29" r="${r}" stroke="${col(s)}" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-s/100)}" style="filter:drop-shadow(0 0 5px ${col(s)})"/></svg><b class="mono" style="color:${col(s)}">${s}</b></div>`}
 function renderFeed(){
+  if(feedState==='loading'){
+    $('#feed').innerHTML='<div class="empty" role="status">Loading the latest public job feed…</div>';
+    return;
+  }
+  if(feedState==='error'){
+    $('#feed').innerHTML=`<div class="empty" role="alert">Could not load the public job feed: ${esc(feedError)}.<br><button class="btn" data-feed-retry>Retry</button></div>`;
+    return;
+  }
+  if(!jobs.length){
+    $('#feed').innerHTML='<div class="empty">The public feed is available, but no jobs were returned. Check back after the next scanner run.</div>';
+    return;
+  }
   const L=filtered();
-  if(!L.length){$('#feed').innerHTML='<div class="empty">No matching live jobs. Connect your jobs.json feed or load a JSON snapshot in Data Source.<br>CareerPilot does not fill this feed with fictional sample vacancies.</div>';return}
+  if(!L.length){$('#feed').innerHTML='<div class="empty">No jobs match the current filters. Adjust your search or fit threshold to see more listings.</div>';return}
   $('#feed').innerHTML=L.slice(0,80).map((j,i)=>{
-    const st=stageOf(j),fresh=Date.now()-j.first_seen<3600e3*3,usable=linkUsable(j);
+    const st=stageOf(j),score=jobScore(j),fresh=Date.now()-j.first_seen<3600e3*3,usable=linkUsable(j);
+    const posted=j.posted_at||j.posted_date||j.posted;
+    const description=String(j.description||'').trim();
     const acts=st==='new'||st==='prepared'||st==='opened'
       ?`<button class="btn" data-act="prepare" data-id="${esc(j.id)}">Prepare application</button><a class="btn go ${usable?'':'disabled'}" href="${esc(usable?safeUrl(j.application_url||j.url):'#')}" ${usable?'target="_blank" rel="noopener noreferrer"':'aria-disabled="true"'} data-act="open" data-id="${esc(j.id)}">Open application ↗</a><button class="btn" data-act="applied" data-id="${esc(j.id)}">I submitted this</button><button class="btn" data-act="skipped" data-id="${esc(j.id)}">Skip</button>`
       :st==='applied'?`<button class="btn go" data-act="interview" data-id="${esc(j.id)}">→ Interview</button><button class="btn" data-act="new" data-id="${esc(j.id)}">Undo</button>`
       :st==='interview'?`<button class="btn go" data-act="offer" data-id="${esc(j.id)}">→ Offer 🎉</button><button class="btn" data-act="applied" data-id="${esc(j.id)}">Back</button>`
       :`<button class="btn" data-act="new" data-id="${esc(j.id)}">Restore</button>`;
-    return `<article class="card" style="animation-delay:${Math.min(i,10)*40}ms">${ring(j.score)}
+    return `<article class="card" style="animation-delay:${Math.min(i,10)*40}ms">${ring(score)}
       <div><div class="t">${esc(j.title)}</div>
       <div class="meta"><span>${esc(j.company||'Company n/a')}</span><span>·</span><span>${esc(j.location||'Location n/a')}</span>
-      <span class="tag src" style="color:${srcCol(j.source)}">${esc(j.source)}</span>${linkBadge(j)}${fresh?'<span class="tag new">NEW</span>':''}<span class="mono">${ago(j.first_seen)}</span></div></div>
+      <span class="tag src" style="color:${srcCol(j.source)}">${esc(j.source||'source n/a')}</span>${linkBadge(j)}${fresh?'<span class="tag new">NEW</span>':''}<span class="mono">${posted?'Posted '+esc(posted):'Seen '+ago(j.first_seen)}</span>${j.salary||j.salary_range?`<span class="tag">${esc(j.salary||j.salary_range)}</span>`:''}</div>
+      ${description?`<div class="job-description">${esc(description.slice(0,700))}</div>`:''}</div>
       <div class="acts">${acts}</div></article>`}).join('');
 }
 function renderSide(){
@@ -594,8 +620,8 @@ function renderSide(){
   $('#stages').innerHTML=[['new','Inbox','var(--cyan)'],['prepared','Prepared','var(--cyan)'],['opened','Opened','var(--violet)'],['applied','Applied','var(--violet)'],['interview','Interview','var(--pink)'],['offer','Offer','var(--green)']]
     .map(([s,l,c])=>`<div class="stage"><div class="n" style="color:${c}">${cnt(s)}</div><div class="l">${l}</div></div>`).join('');
   const B=[['85–100',85,101,'var(--green)'],['70–84',70,85,'var(--cyan)'],['60–69',60,70,'var(--violet)'],['< 60',0,60,'var(--mute)']];
-  const mx=Math.max(1,...B.map(([,a,b])=>jobs.filter(j=>j.score>=a&&j.score<b).length));
-  $('#bars').innerHTML=B.map(([l,a,b,c])=>{const n=jobs.filter(j=>j.score>=a&&j.score<b).length;
+  const mx=Math.max(1,...B.map(([,a,b])=>jobs.filter(j=>jobScore(j)>=a&&jobScore(j)<b).length));
+  $('#bars').innerHTML=B.map(([l,a,b,c])=>{const n=jobs.filter(j=>jobScore(j)>=a&&jobScore(j)<b).length;
     return `<div class="bar"><span class="mono">${l}</span><div class="tr"><i style="--c:${c};width:${n/mx*100}%"></i></div><span class="mono">${n}</span></div>`}).join('');
   const by={};jobs.forEach(j=>by[j.source]=(by[j.source]||0)+1);
   const tot=jobs.length||1,r=46,C=2*Math.PI*r;let off=0;
@@ -605,11 +631,11 @@ function renderSide(){
 }
 function renderRadar(){
   const R=$('#radar');R.querySelectorAll('.blip').forEach(b=>b.remove());
-  jobs.filter(j=>j.score>=minScore&&stageOf(j)==='new'&&linkUsable(j)).slice(0,48).forEach(j=>{
-    const h=hash(j.id),a=(h%360)*Math.PI/180,rad=.1+(100-j.score)/100*.78;
-    const b=document.createElement('button');b.className='blip';b.setAttribute('aria-label',`${j.title}, fit ${j.score}`);
-    b.title=`${j.title} @ ${j.company} · ${j.score}%`;
-    b.style.cssText=`left:${50+50*rad*Math.cos(a)}%;top:${50+50*rad*Math.sin(a)}%;--c:${col(j.score)};--d:${(h%30)/10}s`;
+  jobs.filter(j=>jobScore(j)>=minScore&&stageOf(j)==='new'&&linkUsable(j)).slice(0,48).forEach(j=>{
+    const score=jobScore(j),h=hash(j.id),a=(h%360)*Math.PI/180,rad=.1+(100-score)/100*.78;
+    const b=document.createElement('button');b.className='blip';b.setAttribute('aria-label',`${j.title}, fit ${score}`);
+    b.title=`${j.title} @ ${j.company} · ${score}%`;
+    b.style.cssText=`left:${50+50*rad*Math.cos(a)}%;top:${50+50*rad*Math.sin(a)}%;--c:${col(score)};--d:${(h%30)/10}s`;
     b.onclick=()=>{window.open(safeUrl(j.url),'_blank','noopener')};
     R.appendChild(b)});
 }
@@ -617,7 +643,7 @@ function renderLog(){
   const top=[...jobs].sort((a,b)=>b.first_seen-a.first_seen).slice(0,7);
   const t=d=>d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
   let h=`<div><span class="tm">[${t(new Date())}]</span> <span class="ok">✔</span> dashboard synced · ${jobs.length} jobs in memory</div>`;
-  top.forEach(j=>{h+=`<div><span class="tm">[${t(j.first_seen)}]</span> ${j.score>=75?'<span class="hi">⚡ match</span>':'<span class="tm">· seen</span>'} ${esc(j.title)} @ ${esc(j.company||'?')} <span class="${j.score>=75?'ok':'tm'}">${j.score}%</span></div>`});
+  top.forEach(j=>{const score=jobScore(j);h+=`<div><span class="tm">[${t(j.first_seen)}]</span> ${score>=75?'<span class="hi">⚡ match</span>':'<span class="tm">· seen</span>'} ${esc(j.title)} @ ${esc(j.company||'?')} <span class="${score>=75?'ok':'tm'}">${score}%</span></div>`});
   h+=`<div><span class="tm">[${t(new Date())}]</span> <span class="hi">▸</span> waiting for a job feed<span class="cur"></span></div>`;
   $('#term').innerHTML=h;
 }
@@ -686,6 +712,7 @@ function renderAnalytics(){
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{
   const nav=e.target.closest('[data-page]');if(nav){switchPage(nav.dataset.page);return}
+  if(e.target.closest('[data-feed-retry]')){load();return}
   const agentJob=e.target.closest('[data-agent-job]');if(agentJob){analyseJob(agentJob.dataset.agentJob);return}
   const company=e.target.closest('[data-company]');if(company){const name=company.dataset.company;if(name)window.open('https://www.google.com/search?q='+encodeURIComponent(name+' company products careers reviews'),'_blank','noopener');return}
   const t=e.target.closest('[data-view],[data-src],[data-act]');if(!t)return;
@@ -703,7 +730,7 @@ document.addEventListener('click',e=>{
 $('#q').addEventListener('input',e=>{q=e.target.value;renderFeed()});
 $('#min').addEventListener('input',e=>{minScore=+e.target.value;$('#minv').textContent=minScore;renderFeed();renderRadar()});
 addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement.tagName!=='INPUT'){e.preventDefault();$('#q').focus()}});
-$('#settingsBtn').onclick=()=>{$('#url').value=cfg.url||'';$('#communityUrl').value=cfg.communityUrl||'https://t.me/boost/hiredtogether';$('#dlg').showModal()};
+$('#settingsBtn').onclick=()=>{$('#url').value=cfg.url||CareerPilotFeed.DEFAULT_FEED_URL;$('#communityUrl').value=cfg.communityUrl||'https://t.me/boost/hiredtogether';$('#dlg').showModal()};
 $('#saveBtn').onclick=async()=>{
   cfg={url:$('#url').value.trim(),communityUrl:$('#communityUrl').value.trim()};store.set('cp_cfg',cfg);$('#dlg').close();
   await load();toast(demo?'Could not connect; showing demo data':'Connected to jobs.json');
@@ -711,7 +738,7 @@ $('#saveBtn').onclick=async()=>{
 $('#demoBtn').onclick=()=>{$('#dlg').close();ingest(demoData(),true);toast('Demo preview only — sample links are not real vacancies')};
 $('#file').onchange=async e=>{
   const f=e.target.files[0];if(!f)return;
-  try{const data=JSON.parse(await f.text());if(!Array.isArray(data.jobs))throw new Error('Missing jobs array');ingest(data,false);$('#dlg').close();toast('Loaded '+f.name)}
+  try{const data=JSON.parse(await f.text());if(!Array.isArray(data.jobs))throw new Error('Missing jobs array');feedState=data.jobs.length?'loaded':'empty';ingest(data,false);$('#dlg').close();toast('Loaded '+f.name)}
   catch(x){toast('That file is not valid CareerPilot JSON')}
   e.target.value='';
 };
