@@ -13,6 +13,9 @@ while custom public JSON feed URLs remain supported. The public repository conta
 only public job listings and dashboard assets, never the private scanner profile,
 job-agent configuration, or application database.
 
+All published listings appear by default, including jobs with a low local fit score.
+Visitors can raise the minimum-fit filter after setting up a profile.
+
 Profile details, resume text, and application stages are stored locally in the browser. Do not enter credentials, passwords, one-time codes, or other sensitive information.
 
 The site source is publicly readable, as required for GitHub Pages on this plan. Visitors do not have permission to change the published site; only repository collaborators can publish changes.
