@@ -1,6 +1,23 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { DEFAULT_FEED_URL, fetchFeed } = require('./feed-loader.js');
+const { DEFAULT_FEED_URL, fetchFeed, normalizeFeedConfig, resolveFeedUrl } = require('./feed-loader.js');
+
+test('uses the public feed by default and migrates saved legacy backend URLs', () => {
+  assert.equal(resolveFeedUrl(''), DEFAULT_FEED_URL);
+  assert.equal(resolveFeedUrl('https://careerpilot-api.onrender.com'), DEFAULT_FEED_URL);
+  assert.equal(resolveFeedUrl('https://api.example.test/api/jobs'), DEFAULT_FEED_URL);
+
+  const migrated = normalizeFeedConfig({
+    url: 'https://careerpilot-api.onrender.com/api/jobs',
+    communityUrl: 'https://t.me/example',
+  });
+  assert.equal(migrated.url, '');
+  assert.equal(migrated.communityUrl, 'https://t.me/example');
+
+  const customFeed = 'https://feeds.example.test/jobs.json';
+  assert.equal(resolveFeedUrl(customFeed), customFeed);
+  assert.equal(normalizeFeedConfig({ url: ` ${customFeed} ` }).url, customFeed);
+});
 
 test('fetches the public feed without cache and accepts an empty jobs array', async () => {
   assert.equal(

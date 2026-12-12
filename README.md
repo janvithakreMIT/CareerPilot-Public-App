@@ -8,9 +8,10 @@ Open the published GitHub Pages site. The dashboard automatically reads the sani
 public feed at
 `https://raw.githubusercontent.com/janvithakreMIT/CareerPilot-Public-App/main/jobs.json`;
 no GitHub account or manual feed configuration is required. Add your own profile in
-**Profile & Resume**. The public repository contains only public job listings and
-dashboard assets, never the private scanner profile, job-agent configuration, or
-application database.
+**Profile & Resume**. Saved legacy Render/API feed URLs are migrated to this public feed,
+while custom public JSON feed URLs remain supported. The public repository contains
+only public job listings and dashboard assets, never the private scanner profile,
+job-agent configuration, or application database.
 
 Profile details, resume text, and application stages are stored locally in the browser. Do not enter credentials, passwords, one-time codes, or other sensitive information.
 
