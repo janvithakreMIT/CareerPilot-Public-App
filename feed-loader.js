@@ -2,10 +2,34 @@
   const DEFAULT_FEED_URL =
     'https://raw.githubusercontent.com/janvithakreMIT/CareerPilot-Public-App/main/jobs.json';
   const LEGACY_API_URL = /onrender\.com|\/api\/jobs(?:[/?#]|$)/i;
+  const PRIVATE_REPOSITORY_URL =
+    /^\/janvithakremit\/careerpilot-hybrid(?:\/|$)/i;
 
   function normalizeFeedUrl(url) {
     const value = typeof url === 'string' ? url.trim() : '';
-    return LEGACY_API_URL.test(value) ? '' : value;
+    if (!value || LEGACY_API_URL.test(value)) return DEFAULT_FEED_URL;
+
+    let parsed;
+    try {
+      parsed = new URL(value);
+    } catch (error) {
+      return value;
+    }
+
+    let pathname = parsed.pathname;
+    try {
+      pathname = decodeURIComponent(pathname);
+    } catch (error) {
+      // Keep the parsed path; malformed escapes must not bypass the repository check.
+    }
+    if (
+      ['raw.githubusercontent.com', 'github.com', 'www.github.com'].includes(parsed.hostname.toLowerCase()) &&
+      PRIVATE_REPOSITORY_URL.test(pathname)
+    ) {
+      return DEFAULT_FEED_URL;
+    }
+
+    return value;
   }
 
   function normalizeFeedConfig(config) {
@@ -14,16 +38,17 @@
   }
 
   function resolveFeedUrl(url) {
-    return normalizeFeedUrl(url) || DEFAULT_FEED_URL;
+    return normalizeFeedUrl(url);
   }
 
   async function fetchFeed(url = DEFAULT_FEED_URL, fetchImpl = root.fetch, callbacks = {}) {
     if (typeof fetchImpl !== 'function') throw new Error('Fetch is unavailable in this browser');
-    const separator = url.includes('?') ? '&' : '?';
+    const feedUrl = normalizeFeedUrl(url);
+    const separator = feedUrl.includes('?') ? '&' : '?';
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 15000);
     try {
-      const response = await fetchImpl(`${url}${separator}t=${Date.now()}`, {
+      const response = await fetchImpl(`${feedUrl}${separator}t=${Date.now()}`, {
         cache: 'no-store',
         headers: { Accept: 'application/json' },
         signal: controller.signal,
