@@ -9,7 +9,9 @@ public feed at
 `https://raw.githubusercontent.com/janvithakreMIT/CareerPilot-Public-App/main/jobs.json`;
 no GitHub account or manual feed configuration is required. Add your own profile in
 **Profile & Resume**. Saved legacy Render/API feed URLs are migrated to this public feed,
-while custom public JSON feed URLs remain supported. The public repository contains
+as are saved raw/GitHub URLs to the private `CareerPilot-Hybrid` repository. The canonical
+public URL is persisted in browser settings and imported backups; custom public JSON feed
+URLs remain supported. The public repository contains
 only public job listings and dashboard assets, never the private scanner profile,
 job-agent configuration, or application database.
 

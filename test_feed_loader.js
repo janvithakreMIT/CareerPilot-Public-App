@@ -8,21 +8,51 @@ const {
   resolveFeedUrl,
 } = require('./feed-loader.js');
 
-test('uses the public feed by default and migrates saved legacy backend URLs', () => {
+test('uses and persists the public feed by default and migrates saved legacy backend URLs', () => {
   assert.equal(resolveFeedUrl(''), DEFAULT_FEED_URL);
   assert.equal(resolveFeedUrl('https://careerpilot-api.onrender.com'), DEFAULT_FEED_URL);
   assert.equal(resolveFeedUrl('https://api.example.test/api/jobs'), DEFAULT_FEED_URL);
+  assert.equal(normalizeFeedConfig({}).url, DEFAULT_FEED_URL);
 
   const migrated = normalizeFeedConfig({
     url: 'https://careerpilot-api.onrender.com/api/jobs',
     communityUrl: 'https://t.me/example',
   });
-  assert.equal(migrated.url, '');
+  assert.equal(migrated.url, DEFAULT_FEED_URL);
   assert.equal(migrated.communityUrl, 'https://t.me/example');
 
   const customFeed = 'https://feeds.example.test/jobs.json';
   assert.equal(resolveFeedUrl(customFeed), customFeed);
   assert.equal(normalizeFeedConfig({ url: ` ${customFeed} ` }).url, customFeed);
+});
+
+test('migrates the private backend repository URL from startup settings, saved settings, and backups', () => {
+  const legacyUrls = [
+    'https://raw.githubusercontent.com/janvithakreMIT/CareerPilot-Hybrid/main/jobs.json',
+    'https://raw.githubusercontent.com/janvithakreMIT/careerpilot-hybrid/main/jobs.json?ref=main',
+    'https://github.com/janvithakreMIT/CareerPilot-Hybrid/blob/main/jobs.json',
+  ];
+
+  for (const legacyUrl of legacyUrls) {
+    assert.equal(resolveFeedUrl(legacyUrl), DEFAULT_FEED_URL);
+
+    const startupConfig = normalizeFeedConfig({ url: legacyUrl, communityUrl: 'https://t.me/kept' });
+    assert.equal(startupConfig.url, DEFAULT_FEED_URL);
+    assert.equal(startupConfig.communityUrl, 'https://t.me/kept');
+
+    const savedConfig = normalizeFeedConfig({ ...startupConfig });
+    assert.equal(savedConfig.url, DEFAULT_FEED_URL);
+
+    const importedBackup = normalizeFeedConfig({
+      url: legacyUrl,
+      communityUrl: 'https://t.me/backup-community',
+    });
+    assert.equal(importedBackup.url, DEFAULT_FEED_URL);
+    assert.equal(importedBackup.communityUrl, 'https://t.me/backup-community');
+
+    const refreshedPageConfig = normalizeFeedConfig(JSON.parse(JSON.stringify(savedConfig)));
+    assert.equal(refreshedPageConfig.url, DEFAULT_FEED_URL);
+  }
 });
 
 test('fetches the public feed without cache and accepts an empty jobs array', async () => {
@@ -41,6 +71,20 @@ test('fetches the public feed without cache and accepts an empty jobs array', as
   assert.equal(request.options.cache, 'no-store');
   assert.equal(request.options.headers.Accept, 'application/json');
   assert.deepEqual(data.jobs, []);
+});
+
+test('never requests jobs from the private backend repository, even at the fetch boundary', async () => {
+  let requestedUrl;
+  await fetchFeed(
+    'https://raw.githubusercontent.com/janvithakreMIT/CareerPilot-Hybrid/main/jobs.json',
+    async url => {
+      requestedUrl = url;
+      return { ok: true, json: async () => ({ jobs: [] }) };
+    },
+  );
+
+  assert.equal(new URL(requestedUrl).origin, 'https://raw.githubusercontent.com');
+  assert.equal(new URL(requestedUrl).pathname, '/janvithakreMIT/CareerPilot-Public-App/main/jobs.json');
 });
 
 test('reports HTTP and invalid-feed errors to the dashboard caller', async () => {
