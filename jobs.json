@@ -1,7 +1,33 @@
 {
-  "updated": "2026-12-16T05:57:10.483233+00:00",
-  "verified_count": 80,
+  "updated": "2026-12-16T17:14:12.590011+00:00",
+  "verified_count": 82,
   "jobs": [
+    {
+      "id": "lv-meesho-50cc1796-0481-4067-a569-239298e67907",
+      "title": "Assistant Manager - Control Tower",
+      "url": "https://jobs.lever.co/meesho/50cc1796-0481-4067-a569-239298e67907/apply",
+      "application_url": "https://jobs.lever.co/meesho/50cc1796-0481-4067-a569-239298e67907/apply",
+      "source": "lever",
+      "company": "meesho",
+      "location": "Bangalore, Karnataka",
+      "first_seen": "2026-12-16 17:13:38",
+      "verification_status": "verified",
+      "description": "About the Team Meesho Grocery aims to revolutionise the way India shops for Grocery and towards that objective, we want to enable the lowest cost distribution for all daily needs. Grocery has the biggest share of the overall retail spend in India. It is projected to be a $800B market in 2024, of which the majority contribution comes from non-metro cities. The grocery market in Metro and Tier 1 has become crowded with a lot of players trying to solve the supply chain but the higher cost of logistics restricts these players from disrupting the lower-tier cities. At Meesho Grocery, we are building the most cost-effective distribution channel to disrupt the grocery market in lower-tier cities of India. Meesho Grocery is an early-stage mini start-up within Meesho with a completely different supply chain and modus operandi. We are a bunch of high-energy enthusiasts working towards creating something cool and big. About the Role The Control Tower functions as the central command center for monitoring end-to-end grocery supply chain performance. This role will drive daily KPI governance, resolve operational bottlenecks, and improve service levels across Processing centres, linehaul, and last mile. This is a high-visibility role with direct impact on both operations and customer experience.",
+      "url_verified": true
+    },
+    {
+      "id": "lv-cred-d35908c1-4a6f-409b-9312-75acb103d83d",
+      "title": "CRED store- growth and traffic",
+      "url": "https://jobs.lever.co/cred/d35908c1-4a6f-409b-9312-75acb103d83d/apply",
+      "application_url": "https://jobs.lever.co/cred/d35908c1-4a6f-409b-9312-75acb103d83d/apply",
+      "source": "lever",
+      "company": "cred",
+      "location": "bengaluru",
+      "first_seen": "2026-12-16 17:13:27",
+      "verification_status": "verified",
+      "description": "what is CRED? CRED is an exclusive community for India’s most trustworthy and creditworthy individuals, where the members are rewarded for good financial behavior. CRED was born out of a need to bring back the focus on a long lost virtue, one of trust, the idea being to create a community centered around this virtue. a community that constantly strives to become more virtuous in this regard till they finally scale their behavior to create a utopia where being trustworthy is the norm and not the exception. to build a community like this requires a community of its own; a community special in its own way, working towards making this vision come true. here’s a thought experiment: what do you get when you put a group of incredibly passionate and driven people and entrust them with the complete freedom to chase down their goals in a completely uninhibited manner? answer: you get something close to what we have at CRED; CRED just has it better.",
+      "url_verified": true
+    },
     {
       "id": "lv-meesho-3b8f325c-fbb1-450e-9d77-7164707965ba",
       "title": "Senior Associate - Seller Management (Kirana Club)",
