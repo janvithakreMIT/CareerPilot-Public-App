@@ -1,7 +1,46 @@
 {
-  "updated": "2026-12-17T05:50:58.368257+00:00",
-  "verified_count": 82,
+  "updated": "2026-12-17T13:01:01.771045+00:00",
+  "verified_count": 85,
   "jobs": [
+    {
+      "id": "lv-cred-2dc58a94-343a-4938-859a-3b7c81863e58",
+      "title": "regional collection manager Hyd - recoveries",
+      "url": "https://jobs.lever.co/cred/2dc58a94-343a-4938-859a-3b7c81863e58/apply",
+      "application_url": "https://jobs.lever.co/cred/2dc58a94-343a-4938-859a-3b7c81863e58/apply",
+      "source": "lever",
+      "company": "cred",
+      "location": "hyderabad",
+      "first_seen": "2026-12-17 13:00:55",
+      "verification_status": "verified",
+      "description": "Job Purpose: You will own and manage collections operations at a regional level for Prefr’s digital PL portfolio. You will be accountable for two key metrics within your region - delivering resolution targets across the buckets you manage and managing costs within set guardrails What you will do: Broader responsibilities: Train and coach the collections team for effective collections within the specified geography Drive your regional collections teams to deliver on collections targets Manage agencies to drive outcomes and ensure costs are managed within targets for your region Ensure your team and agencies are operating within Prefr’s code of conduct guidelines Functional responsibilities: Ensure adherence to collection processes within your region - timely account allocation within expected TAT, teams and agencies are working set hours and doing planned visits (# and on time) Ensure adherence to governance processes within your region - getting team to dispose visits on field app, take ownership of proper reporting of input and output metrics for your region, ensure team members and agencies are operating within code of conduct guidelines Lead the implementation of various collections strategies for your region across various buckets and within Call center & field Onboarding agencies as per Prefr’s SOP Managing agency relationships on an ongoing basis to ensure agencies are delivering outcomes and adhering to Prefr’s code of conduct guidelines Ensure your region is managed in a cost effective manner, be responsible for ensuring costs are within expected guardrails Ensure your region is managed in a well planned manner across holidays, one time events etc.",
+      "url_verified": true
+    },
+    {
+      "id": "lv-cred-20ff5ed8-7186-430f-a56f-8f1fac83b0c3",
+      "title": "regional collection manager hyderabad - flows",
+      "url": "https://jobs.lever.co/cred/20ff5ed8-7186-430f-a56f-8f1fac83b0c3/apply",
+      "application_url": "https://jobs.lever.co/cred/20ff5ed8-7186-430f-a56f-8f1fac83b0c3/apply",
+      "source": "lever",
+      "company": "cred",
+      "location": "hyderabad",
+      "first_seen": "2026-12-17 13:00:55",
+      "verification_status": "verified",
+      "description": "prefr (operated by CreditVidya) is a digital-first lending platform that makes credit accessible to millions across India. with loan offerings ranging from ₹50,000 to ₹5 Lakh, we’re enabling instant personal loans and flexible pay-later credit lines, especially for first-time borrowers and underserved regions. backed by RBI-approved NBFC partnerships, we’ve built a platform that uses selfie-based KYC, minimal documentation, and AI-powered underwriting to disburse loans within minutes.",
+      "url_verified": true
+    },
+    {
+      "id": "lv-cred-5c6aa139-326a-4bc4-9990-76786a2a202a",
+      "title": "area collections manager lucknow - flows",
+      "url": "https://jobs.lever.co/cred/5c6aa139-326a-4bc4-9990-76786a2a202a/apply",
+      "application_url": "https://jobs.lever.co/cred/5c6aa139-326a-4bc4-9990-76786a2a202a/apply",
+      "source": "lever",
+      "company": "cred",
+      "location": "lucknow",
+      "first_seen": "2026-12-17 13:00:34",
+      "verification_status": "verified",
+      "description": "Prefr (operated by CreditVidya) is a digital-first lending platform that makes credit accessible to millions across India. With loan offerings ranging from ₹50,000 to ₹5 Lakh, we’re enabling instant personal loans and flexible pay-later credit lines, especially for first-time borrowers and underserved regions. Backed by RBI-approved NBFC partnerships, we’ve built a platform that uses selfie-based KYC, minimal documentation, and AI-powered underwriting to disburse loans within minutes.",
+      "url_verified": true
+    },
     {
       "id": "lv-meesho-50cc1796-0481-4067-a569-239298e67907",
       "title": "Assistant Manager - Control Tower",
