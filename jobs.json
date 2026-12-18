@@ -1,7 +1,33 @@
 {
-  "updated": "2026-12-18T02:19:41.637757+00:00",
-  "verified_count": 87,
+  "updated": "2026-12-18T09:34:31.292799+00:00",
+  "verified_count": 89,
   "jobs": [
+    {
+      "id": "lv-meesho-304e4b71-20d4-4dc1-ada3-42704198be95",
+      "title": "Senior Manager Control Tower",
+      "url": "https://jobs.lever.co/meesho/304e4b71-20d4-4dc1-ada3-42704198be95/apply",
+      "application_url": "https://jobs.lever.co/meesho/304e4b71-20d4-4dc1-ada3-42704198be95/apply",
+      "source": "lever",
+      "company": "meesho",
+      "location": "Bangalore, Karnataka",
+      "first_seen": "2026-12-18 09:34:28",
+      "verification_status": "verified",
+      "description": "About the Team Meesho Grocery aims to revolutionise the way India shops for Grocery and towards that objective, we want to enable the lowest cost distribution for all daily needs. Grocery has the biggest share of the overall retail spend in India. It is projected to be a $800B market in 2024, of which the majority contribution comes from non-metro cities. The grocery market in Metro and Tier 1 has become crowded with a lot of players trying to solve the supply chain but the higher cost of logistics restricts these players from disrupting the lower-tier cities. At Meesho Grocery, we are building the most cost-effective distribution channel to disrupt the grocery market in lower-tier cities of India. Meesho Grocery is an early-stage mini start-up within Meesho with a completely different supply chain and modus operandi. We are a bunch of high-energy enthusiasts working towards creating something cool and big. About the Role The Control Tower is where the stability, reliability, and cost-efficiency network is owned end-to-end. This is a deliberately role in Grocery - your mandate is defined by an outcome, not a fixed function. Put simply: you are the person we point at the highest-leverage problem threatening the network, and you figure it out from first principles. The specific problem changes with what the network needs. In one quarter you might be redesigning the topology of a region; in the next, rebuilding the capacity-planning engine, running a structural cost-out program, firefighting an RTO or CX spike, or standing up readiness for a peak event - including problems that don't yet have an owner. What stays constant is the accountability: keep the network stable, predictable, and cost-efficient no matter what breaks or scales.",
+      "url_verified": true
+    },
+    {
+      "id": "lv-cred-7fb37860-3138-4ea7-9a16-06ab8aabd498",
+      "title": "influencer marketing",
+      "url": "https://jobs.lever.co/cred/7fb37860-3138-4ea7-9a16-06ab8aabd498/apply",
+      "application_url": "https://jobs.lever.co/cred/7fb37860-3138-4ea7-9a16-06ab8aabd498/apply",
+      "source": "lever",
+      "company": "cred",
+      "location": "bengaluru",
+      "first_seen": "2026-12-18 09:33:57",
+      "verification_status": "verified",
+      "description": "what is CRED? CRED is an exclusive community for India’s most trustworthy and creditworthy individuals, where the members are rewarded for good financial behavior. CRED was born out of a need to bring back the focus on a long lost virtue, one of trust, the idea being to create a community centered around this virtue. A community that constantly strives to become more virtuous in this regard till they finally scale their behavior to create a utopia where being trustworthy is the norm and not the exception. to build a community like this requires a community of its own; a community special in its own way, working towards making this vision come true. here’s a thought experiment: what do you get when you put a group of incredibly passionate and driven people and entrust them with the complete freedom to chase down their goals in a completely uninhibited manner? answer: you get something close to what we have at CRED; CRED just has it better.",
+      "url_verified": true
+    },
     {
       "id": "lv-meesho-53005159-4003-4df0-b8ae-9b4455eaf41f",
       "title": "Product Manager I",
