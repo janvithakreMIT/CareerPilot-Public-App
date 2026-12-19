@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19T12:03:15.271042+00:00",
+  "updated": "2026-12-19T17:03:14.117317+00:00",
   "verified_count": 88,
   "jobs": [
     {
@@ -154,9 +154,9 @@
       "company": "cred",
       "location": "bengaluru",
       "first_seen": "2026-12-14 14:01:05",
-      "verification_status": "check_unavailable",
+      "verification_status": "verified",
       "description": "what is CRED? CRED is an exclusive community for india’s most trustworthy and creditworthy individuals, where the members are rewarded for good financial behavior. CRED was born out of a need to bring back the focus on a long lost virtue, one of trust, the idea being to create a community centered around this virtue. a community that constantly strives to become more virtuous in this regard till they finally scale their behavior to create a utopia where being trustworthy is the norm and not the exception. to build a community like this requires a community of its own; a community special in its own way, working towards making this vision come true. here’s a thought experiment: what do you get when you put a group of incredibly passionate and driven people and entrust them with the complete freedom to chase down their goals in a completely uninhibited manner? answer: you get something close to what we have at CRED; CRED just has it better.",
-      "url_verified": false
+      "url_verified": true
     },
     {
       "id": "lv-cred-3a967a7c-333b-439f-b5e5-5773489bcf20",
@@ -895,9 +895,9 @@
       "company": "meesho",
       "location": "Bangalore, Karnataka",
       "first_seen": "2026-12-07 19:34:17",
-      "verification_status": "verified",
+      "verification_status": "check_unavailable",
       "description": "About the Team Our Human Resources team operates as a strategic partner to the business, focused on cultivating a high-performance culture where exceptional talent thrives. Our work is fundamentally guided by the DICE (Democratize Internet Commerce for Everyone) mission, which underpins our approach to all people strategies. Our core mandate centers on two critical pillars: driving world-class Talent Density and continuously elevating Employee Experience. We achieve this by relentlessly attracting, developing, and retaining the highest caliber of professionals, ensuring that every individual contributes significantly to our success. Concurrently, we are committed to shaping an unparalleled employee experience—one defined by transparent communication, meaningful development, and a deeply engaging, inclusive culture. As stewards of the company's most valuable asset—its people—we design, implement, and champion people strategies that directly translate into sustained business growth and a position as one of India's most sought-after e-commerce destinations. About the Role As Assistant Manager - HR, you will help HRBP team deliver its OKRs across Meesho's business orgs- hiring best-in-industry talent, retaining that talent by reducing attrition across talent cohorts, through both structured and individual actions, keeping talent motivated and continuously upskilled and driving the productivity of our talent You will work closely with HRBPs, the HR CoEs (Talent Acquisition, Performance, Rewards, HR Ops etc.) and business leaders to turn people priorities into programs that work across orgs. You will make sure the team's key talent processes including talent reviews, PMS calibrations, headcount planning, pod planning, manager capability etc. are well designed, run on time, and are backed by clean data",
-      "url_verified": true
+      "url_verified": false
     },
     {
       "id": "lv-meesho-651ffa7c-cbef-4822-b4f8-68e403b5ac2a",
