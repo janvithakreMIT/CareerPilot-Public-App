@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-19T06:12:09.475651+00:00",
-  "verified_count": 89,
+  "updated": "2026-12-19T12:03:15.271042+00:00",
+  "verified_count": 88,
   "jobs": [
     {
       "id": "lv-meesho-304e4b71-20d4-4dc1-ada3-42704198be95",
@@ -154,9 +154,9 @@
       "company": "cred",
       "location": "bengaluru",
       "first_seen": "2026-12-14 14:01:05",
-      "verification_status": "verified",
+      "verification_status": "check_unavailable",
       "description": "what is CRED? CRED is an exclusive community for india’s most trustworthy and creditworthy individuals, where the members are rewarded for good financial behavior. CRED was born out of a need to bring back the focus on a long lost virtue, one of trust, the idea being to create a community centered around this virtue. a community that constantly strives to become more virtuous in this regard till they finally scale their behavior to create a utopia where being trustworthy is the norm and not the exception. to build a community like this requires a community of its own; a community special in its own way, working towards making this vision come true. here’s a thought experiment: what do you get when you put a group of incredibly passionate and driven people and entrust them with the complete freedom to chase down their goals in a completely uninhibited manner? answer: you get something close to what we have at CRED; CRED just has it better.",
-      "url_verified": true
+      "url_verified": false
     },
     {
       "id": "lv-cred-3a967a7c-333b-439f-b5e5-5773489bcf20",
