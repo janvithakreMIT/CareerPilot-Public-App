@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-18T20:34:14.557768+00:00",
-  "verified_count": 87,
+  "updated": "2026-12-19T00:29:53.239894+00:00",
+  "verified_count": 89,
   "jobs": [
     {
       "id": "lv-meesho-304e4b71-20d4-4dc1-ada3-42704198be95",
@@ -1012,9 +1012,9 @@
       "company": "cred",
       "location": "bengaluru",
       "first_seen": "2026-12-07 19:34:14",
-      "verification_status": "check_unavailable",
+      "verification_status": "verified",
       "description": "",
-      "url_verified": false
+      "url_verified": true
     },
     {
       "id": "lv-cred-84aa0489-b7e1-4670-bfa9-7a9654197cc3",
@@ -1077,9 +1077,9 @@
       "company": "cred",
       "location": "bengaluru",
       "first_seen": "2026-12-07 19:34:13",
-      "verification_status": "check_unavailable",
+      "verification_status": "verified",
       "description": "what is CRED? CRED is an exclusive community for India’s most trustworthy and creditworthy individuals, where the members are rewarded for good financial behavior. CRED was born out of a need to bring back the focus on a long lost virtue, one of trust, the idea being to create a community centered around this virtue. a community that constantly strives to become more virtuous in this regard till they finally scale their behavior to create a utopia where being trustworthy is the norm and not the exception. to build a community like this requires a community of its own; a community special in its own way, working towards making this vision come true. here’s a thought experiment: what do you get when you put a group of incredibly passionate and driven people and entrust them with the complete freedom to chase down their goals in a completely uninhibited manner? answer: you get something close to what we have at CRED; CRED just has it better. here’s what will be in store for you at CRED once you join as a part of the datascience fraud team: role overview as a fraud analyst at CRED, you’ll work at the intersection of data, technology and fraud prevention to identify and prevent emerging fraud patterns across products. fraud patterns continue to evolve, making it important to identify and address emerging risks and vulnerabilities. you’ll think like an adversary -analyse data and system behaviour, spot unusual patterns and vulnerabilities, and work closely with data science, product and engineering teams to build practical solutions that prevent fraud. this is a hands-on problem-solving role. you don’t need to be a fraud expert or a deep ml specialist. what matters is strong analytical and coding fundamentals, curiosity, and the ability to approach problems from first principles.",
-      "url_verified": false
+      "url_verified": true
     },
     {
       "id": "lv-cred-9db9ef42-d80c-4a80-a872-09d5c9f1a38e",
