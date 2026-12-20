@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-20T14:33:08.437494+00:00",
-  "verified_count": 89,
+  "updated": "2026-12-20T19:20:40.606344+00:00",
+  "verified_count": 88,
   "jobs": [
     {
       "id": "lv-meesho-304e4b71-20d4-4dc1-ada3-42704198be95",
@@ -921,9 +921,9 @@
       "company": "meesho",
       "location": "Bangalore, Karnataka",
       "first_seen": "2026-12-07 19:34:17",
-      "verification_status": "verified",
+      "verification_status": "check_unavailable",
       "description": "About the role Community is at the heart of Kirana Club. Retailers come here to compare rates, discover schemes and new products, and learn from other shop owners. Your job is to give more retailers a reason to come back every day and take part. You’ll build and test programs that get retailers asking questions, sharing what they know, and helping each other, then scale what keeps them coming back.",
-      "url_verified": true
+      "url_verified": false
     },
     {
       "id": "lv-meesho-081a3505-e60b-46ed-bbf8-a6a0be5a933e",
