@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-21T15:16:46.621757+00:00",
-  "verified_count": 89,
+  "updated": "2026-12-21T22:39:37.207262+00:00",
+  "verified_count": 90,
   "jobs": [
     {
       "id": "lv-cred-f00e9977-9605-434e-952e-2d08377191d9",
@@ -440,9 +440,9 @@
       "company": "meesho",
       "location": "Bangalore, Karnataka",
       "first_seen": "2026-12-07 19:34:32",
-      "verification_status": "check_unavailable",
+      "verification_status": "verified",
       "description": "About the team ValMo is Meesho’s logistics and supply chain organization, responsible for building India’s most cost-efficient, reliable, and scalable fulfillment network. From first-mile pickup to last-mile delivery and reverse logistics, ValMo powers millions of shipments every month for small businesses across the country. Valmo (Meesho’s Logistics Arm) is building India’s largest and most efficient hyperlocal self-pickup network: Meesho Pickup Point. We are partnering with local Kiranas, pharmacies, and telecom shops to serve as highly dense, zero-effort pickup points for our prepaid customers. About the Role As the SBDM, you will be the CEO of your \"Mega Region,\" directly managing a large team of Business Development Managers (BDMs) to blanket your city with Meesho Pickup Points.",
-      "url_verified": false
+      "url_verified": true
     },
     {
       "id": "lv-meesho-f46dc6f7-f812-4b36-b1fe-bcb93de75b18",
