@@ -1,7 +1,33 @@
 {
-  "updated": "2026-12-20T23:34:10.597834+00:00",
-  "verified_count": 89,
+  "updated": "2026-12-21T05:38:27.636076+00:00",
+  "verified_count": 91,
   "jobs": [
+    {
+      "id": "lv-cred-f00e9977-9605-434e-952e-2d08377191d9",
+      "title": "area collections manager, vijaywada (recoveries)",
+      "url": "https://jobs.lever.co/cred/f00e9977-9605-434e-952e-2d08377191d9/apply",
+      "application_url": "https://jobs.lever.co/cred/f00e9977-9605-434e-952e-2d08377191d9/apply",
+      "source": "lever",
+      "company": "cred",
+      "location": "Vijaywada, Andhra Pradesh",
+      "first_seen": "2026-12-21 05:37:54",
+      "verification_status": "verified",
+      "description": "prefr (operated by CreditVidya) is a digital-first lending platform that makes credit accessible to millions across India. with loan offerings ranging from ₹50,000 to ₹5 Lakh, we’re enabling instant personal loans and flexible pay-later credit lines, especially for first-time borrowers and underserved regions. backed by RBI-approved NBFC partnerships, we’ve built a platform that uses selfie-based KYC, minimal documentation, and AI-powered underwriting to disburse loans within minutes.",
+      "url_verified": true
+    },
+    {
+      "id": "lv-cred-d2c9fa0b-b0c2-455c-97fe-36b7c1918716",
+      "title": "area collections manager -jaipur - Recoveries",
+      "url": "https://jobs.lever.co/cred/d2c9fa0b-b0c2-455c-97fe-36b7c1918716/apply",
+      "application_url": "https://jobs.lever.co/cred/d2c9fa0b-b0c2-455c-97fe-36b7c1918716/apply",
+      "source": "lever",
+      "company": "cred",
+      "location": "multiple",
+      "first_seen": "2026-12-21 05:37:52",
+      "verification_status": "verified",
+      "description": "prefr (operated by CreditVidya) is a digital-first lending platform that makes credit accessible to millions across India. with loan offerings ranging from ₹50,000 to ₹5 Lakh, we’re enabling instant personal loans and flexible pay-later credit lines, especially for first-time borrowers and underserved regions. backed by RBI-approved NBFC partnerships, we’ve built a platform that uses selfie-based KYC, minimal documentation, and AI-powered underwriting to disburse loans within minutes.",
+      "url_verified": true
+    },
     {
       "id": "lv-meesho-304e4b71-20d4-4dc1-ada3-42704198be95",
       "title": "Senior Manager Control Tower",
