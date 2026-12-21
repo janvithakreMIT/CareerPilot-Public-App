@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-21T05:38:27.636076+00:00",
-  "verified_count": 91,
+  "updated": "2026-12-21T15:16:46.621757+00:00",
+  "verified_count": 89,
   "jobs": [
     {
       "id": "lv-cred-f00e9977-9605-434e-952e-2d08377191d9",
@@ -440,9 +440,9 @@
       "company": "meesho",
       "location": "Bangalore, Karnataka",
       "first_seen": "2026-12-07 19:34:32",
-      "verification_status": "verified",
+      "verification_status": "check_unavailable",
       "description": "About the team ValMo is Meesho’s logistics and supply chain organization, responsible for building India’s most cost-efficient, reliable, and scalable fulfillment network. From first-mile pickup to last-mile delivery and reverse logistics, ValMo powers millions of shipments every month for small businesses across the country. Valmo (Meesho’s Logistics Arm) is building India’s largest and most efficient hyperlocal self-pickup network: Meesho Pickup Point. We are partnering with local Kiranas, pharmacies, and telecom shops to serve as highly dense, zero-effort pickup points for our prepaid customers. About the Role As the SBDM, you will be the CEO of your \"Mega Region,\" directly managing a large team of Business Development Managers (BDMs) to blanket your city with Meesho Pickup Points.",
-      "url_verified": true
+      "url_verified": false
     },
     {
       "id": "lv-meesho-f46dc6f7-f812-4b36-b1fe-bcb93de75b18",
@@ -726,9 +726,9 @@
       "company": "meesho",
       "location": "Bangalore, Karnataka",
       "first_seen": "2026-12-07 19:34:24",
-      "verification_status": "verified",
+      "verification_status": "closed_or_removed",
       "description": "About the Team Product Management in Meesho closely resembles our rapacious growth. Because we obsess over understanding customer behaviour, we’ve been able to carve out an e-commerce niche in Tier 2/3/4 towns in Bharat. Our business growth is testimony to a singular focus on how we think of ‘product’ for our unique customers - ones that have barely shopped online, but are now able to because of Meesho. Fun fact: Nearly 5% of India’s households shop with us. 😉 As a Group Product Manager in our team, you will collaborate with Developers, Product Managers, Designers, Data Scientists, and Engineers. We are driven by a ‘user-first’ mindset. We have a strong bias for action. Above all, our PMs are driven by impact, not features. We drive ‘problem discovery’ & delivery - not only obsess over “what to build”, but execute with rigour to create impact. But there’s more – we love to have fun as much as we love to work hard. From movie buffs, to sportspersons, we have a super cool team. So, if a game of badminton after a day of brainstorming at work sounds like something you would love to do, then join us! About the Role We are looking for the right person to lead our talented bunch of Product Managers, Senior Product Managers and Product Analysts. As our Group Product Manager, you will further act as a cross-functional leader. You will influence senior stakeholders across teams such as Engineering, Design, Category Management, Marketing, Operations, and Finance to bring a new product to life.",
-      "url_verified": true
+      "url_verified": false
     },
     {
       "id": "lv-meesho-42e448b2-a429-468f-8f77-303ccc590bbf",
