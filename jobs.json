@@ -1,7 +1,20 @@
 {
-  "updated": "2026-12-23T00:29:28.825989+00:00",
-  "verified_count": 90,
+  "updated": "2026-12-23T07:14:46.889868+00:00",
+  "verified_count": 91,
   "jobs": [
+    {
+      "id": "lv-meesho-9205b29b-1f94-46b9-93b9-585cb0aebcd9",
+      "title": "Product Manager II - Ranking",
+      "url": "https://jobs.lever.co/meesho/9205b29b-1f94-46b9-93b9-585cb0aebcd9/apply",
+      "application_url": "https://jobs.lever.co/meesho/9205b29b-1f94-46b9-93b9-585cb0aebcd9/apply",
+      "source": "lever",
+      "company": "meesho",
+      "location": "Bangalore, Karnataka",
+      "first_seen": "2026-12-23 07:14:42",
+      "verification_status": "verified",
+      "description": "About the Team Product Management in Meesho closely resembles our rocketship growth. Because we obsess over understanding customer behaviour, we’ve been able to carve out an e-commerce niche in Tier 2/3/4 towns in Bharat. Our business growth is testimony to a singular focus on how we think of ‘product’ for our unique customers - ones that have barely shopped online, but are now able to because of Meesho. Fun fact: Nearly 7% of India’s households shop with us. 😉 We are driven by a ‘user-first’ mindset. We have a strong bias for action. Above all, our team is driven by impact, not features. We drive ‘problem discovery’ & delivery - not only obsess over “what to build”, but execute with rigour to create impact. But there’s more – we love to have fun as much as we love to work hard. From movie buffs to sportspersons, we have a super cool team. So, if a game of badminton after a day of brainstorming at work sounds like something you would love to do, then join us! About the Role We are looking for a Product Manager 2 who is passionate about solving high-impact problems in a fast-paced start-up environment with a high degree of autonomy. This is inherently a cross-functional leadership role where you will work closely with teams such as software engineering, UX design, category management, marketing, operations, finance, etc. to bring a new product to life.",
+      "url_verified": true
+    },
     {
       "id": "lv-cred-f00e9977-9605-434e-952e-2d08377191d9",
       "title": "area collections manager, vijaywada (recoveries)",
@@ -438,7 +451,7 @@
       "application_url": "https://jobs.lever.co/meesho/dea44a88-b138-4ef0-87b0-ed8440b0a331/apply",
       "source": "lever",
       "company": "meesho",
-      "location": "Bangalore, Karnataka",
+      "location": "Delhi, Delhi",
       "first_seen": "2026-12-07 19:34:32",
       "verification_status": "verified",
       "description": "About the team ValMo is Meesho’s logistics and supply chain organization, responsible for building India’s most cost-efficient, reliable, and scalable fulfillment network. From first-mile pickup to last-mile delivery and reverse logistics, ValMo powers millions of shipments every month for small businesses across the country. Valmo (Meesho’s Logistics Arm) is building India’s largest and most efficient hyperlocal self-pickup network: Meesho Pickup Point. We are partnering with local Kiranas, pharmacies, and telecom shops to serve as highly dense, zero-effort pickup points for our prepaid customers. About the Role As the SBDM, you will be the CEO of your \"Mega Region,\" directly managing a large team of Business Development Managers (BDMs) to blanket your city with Meesho Pickup Points.",
