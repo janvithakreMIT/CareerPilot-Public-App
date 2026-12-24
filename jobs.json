@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T20:41:39.955952+00:00",
+  "updated": "2026-12-24T01:29:27.797352+00:00",
   "verified_count": 90,
   "jobs": [
     {
@@ -362,9 +362,9 @@
       "company": "meesho",
       "location": "Bangalore, Karnataka",
       "first_seen": "2026-12-07 19:34:36",
-      "verification_status": "verified",
+      "verification_status": "closed_or_removed",
       "description": "About the Team Product Management in Meesho closely resembles our rocketship growth. Because we obsess over understanding customer behaviour, we’ve been able to carve out an e-commerce niche in Tier 2/3/4 towns in Bharat. Our business growth is testimony to a singular focus on how we think of ‘product’ for our unique customers - ones that have barely shopped online, but are now able to because of Meesho. Fun fact: Nearly 7% of India’s households shop with us. 😉 We are driven by a ‘user-first’ mindset. We have a strong bias for action. Above all, our team is driven by impact, not features. We drive ‘problem discovery’ & delivery - not only obsess over “what to build”, but execute with rigour to create impact. But there’s more – we love to have fun as much as we love to work hard. From movie buffs, to sportspersons, we have a super cool team. So, if a game of badminton after a day of brainstorming at work sounds like something you would love to do, then join us! About the Role We are looking for a Senior Product Manager who is passionate about solving high impact problems in a fast paced start-up environment with a high degree of autonomy. This is inherently a cross-functional leadership role where you will work closely with teams such as software engineering, UX design, category mgmt., marketing, operations, finance, etc to bring a new product to life.",
-      "url_verified": true
+      "url_verified": false
     },
     {
       "id": "lv-meesho-97ce9e5a-a8bb-446d-a8db-9078603b106f",
@@ -648,9 +648,9 @@
       "company": "meesho",
       "location": "Bangalore, Karnataka",
       "first_seen": "2026-12-07 19:34:27",
-      "verification_status": "check_unavailable",
+      "verification_status": "verified",
       "description": "About the Team Our Human Resources team operates as a strategic partner to the business, focused on cultivating a high-performance culture where exceptional talent thrives. Our work is fundamentally guided by the DICE (Democratize Internet Commerce for Everyone) mission, which underpins our approach to all people strategies. Our core mandate centers on two critical pillars: driving world-class Talent Density and continuously elevating Employee Experience. We achieve this by relentlessly attracting, developing, and retaining the highest caliber of professionals, ensuring that every individual contributes significantly to our success. Concurrently, we are committed to shaping an unparalleled employee experience—one defined by transparent communication, meaningful development, and a deeply engaging, inclusive culture. As stewards of the company's most valuable asset—its people—we design, implement, and champion people strategies that directly translate into sustained business growth and a position as one of India’s most sought-after e-commerce destinations. About the Role As an integral part of the HR CoE Team, this role will be instrumental in elevating Meesho's culture. The role will be at the forefront of identifying and addressing critical challenges that impact the employee experience, implementing innovative policy and process solutions. The role will play a pivotal role in shaping and driving our eNPS and Talent Density charters. This role demands a user-centric mindset, a creative approach to problem-solving, and the ability to collaborate across departments to deliver impactful results. The role will have frequent opportunities to interact with leadership, ensuring the work directly contributes to shaping the company's future. The role will constantly be challenged to find innovative solutions to complex issues, making every day an exciting opportunity to drive positive change.",
-      "url_verified": false
+      "url_verified": true
     },
     {
       "id": "lv-meesho-97213f20-6160-4145-abef-281399ed4885",
