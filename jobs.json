@@ -1,7 +1,20 @@
 {
-  "updated": "2026-12-24T01:29:27.797352+00:00",
-  "verified_count": 90,
+  "updated": "2026-12-24T08:51:16.786260+00:00",
+  "verified_count": 89,
   "jobs": [
+    {
+      "id": "lv-meesho-e7f700a1-9d17-4cd5-ba42-1a6c3a8dbe3a",
+      "title": "Product Manager II - Mall",
+      "url": "https://jobs.lever.co/meesho/e7f700a1-9d17-4cd5-ba42-1a6c3a8dbe3a/apply",
+      "application_url": "https://jobs.lever.co/meesho/e7f700a1-9d17-4cd5-ba42-1a6c3a8dbe3a/apply",
+      "source": "lever",
+      "company": "meesho",
+      "location": "Bangalore, Karnataka",
+      "first_seen": "2026-12-24 08:50:53",
+      "verification_status": "verified",
+      "description": "About the Team Product Management in Meesho closely resembles our rocketship growth. Because we obsess over understanding customer behaviour, we’ve been able to carve out an e-commerce niche in Tier 2/3/4 towns in Bharat. Our business growth is testimony to a singular focus on how we think of ‘product’ for our unique customers - ones that have barely shopped online, but are now able to because of Meesho. Fun fact: Nearly 7% of India’s households shop with us. 😉 We are driven by a ‘user-first’ mindset. We have a strong bias for action. Above all, our team is driven by impact, not features. We drive ‘problem discovery’ & delivery - not only obsess over “what to build”, but execute with rigour to create impact. But there’s more – we love to have fun as much as we love to work hard. From movie buffs to sportspersons, we have a super cool team. So, if a game of badminton after a day of brainstorming at work sounds like something you would love to do, then join us! About the Role We are looking for a Product Manager 2 who is passionate about solving high-impact problems in a fast-paced start-up environment with a high degree of autonomy. This is inherently a cross-functional leadership role where you will work closely with teams such as software engineering, UX design, category management, marketing, operations, finance, etc. to bring a new product to life.",
+      "url_verified": true
+    },
     {
       "id": "lv-meesho-9205b29b-1f94-46b9-93b9-585cb0aebcd9",
       "title": "Product Manager II - Ranking",
@@ -12,7 +25,7 @@
       "location": "Bangalore, Karnataka",
       "first_seen": "2026-12-23 07:14:42",
       "verification_status": "verified",
-      "description": "About the Team Product Management in Meesho closely resembles our rocketship growth. Because we obsess over understanding customer behaviour, we’ve been able to carve out an e-commerce niche in Tier 2/3/4 towns in Bharat. Our business growth is testimony to a singular focus on how we think of ‘product’ for our unique customers - ones that have barely shopped online, but are now able to because of Meesho. Fun fact: Nearly 7% of India’s households shop with us. 😉 We are driven by a ‘user-first’ mindset. We have a strong bias for action. Above all, our team is driven by impact, not features. We drive ‘problem discovery’ & delivery - not only obsess over “what to build”, but execute with rigour to create impact. But there’s more – we love to have fun as much as we love to work hard. From movie buffs to sportspersons, we have a super cool team. So, if a game of badminton after a day of brainstorming at work sounds like something you would love to do, then join us! About the Role We are looking for a Product Manager 2 who is passionate about solving high-impact problems in a fast-paced start-up environment with a high degree of autonomy. This is inherently a cross-functional leadership role where you will work closely with teams such as software engineering, UX design, category management, marketing, operations, finance, etc. to bring a new product to life.",
+      "description": "About the Team Product Management in Meesho closely resembles our rocketship growth. Because we obsess over understanding customer behaviour, we’ve been able to carve out an e-commerce niche in Tier 2/3/4 towns in Bharat. Our business growth is testimony to a singular focus on how we think of ‘product’ for our unique customers - ones that have barely shopped online, but are now able to because of Meesho. Fun fact: Nearly 7% of India’s households shop with us. 😉 We are driven by a ‘user-first’ mindset. We have a strong bias for action. Above all, our team is driven by impact, not features. We drive ‘problem discovery’ & delivery - not only obsess over “what to build”, but execute with rigour to create impact. But there’s more – we love to have fun as much as we love to work hard. From movie buffs to sportspersons, we have a super cool team. So, if a game of badminton after a day of brainstorming at work sounds like something you would love to do, then join us! About the Role We are looking for a Product Manager 2 who is passionate about solving high-impact problems in a fast-paced start-up environment with a high degree of autonomy. This is inherently a cross-functional leadership role where you will work closely with teams such as software engineering, UX design, category management, marketing, operations, finance, etc. to bring a new product to life",
       "url_verified": true
     },
     {
@@ -401,9 +414,9 @@
       "company": "meesho",
       "location": "Bangalore, Karnataka",
       "first_seen": "2026-12-07 19:34:33",
-      "verification_status": "verified",
+      "verification_status": "check_unavailable",
       "description": "About the Role Meesho's CEO's Office sits at the centre of how the company makes decisions. As Senior Manager, you'll work directly with the CEO and CXOs/GMs on company strategy, the operating rhythm, and the cross-functional bets that matter most. This is a leadership role, not a support role. You'll own outcomes, not just inputs. Scope will shift as company priorities shift, and you'll often work without formal authority. It suits someone who is part thinker, part builder, part operator. You'll get a front-row seat to building and scaling a public tech company, direct impact on the company's trajectory, and a launchpad for future leadership roles at Meesho. About the Team The CEO's Office works as a force multiplier for the CEO. We run the company's operating system: the reviews, planning cycles and performance tracking that keep leaders aligned and accountable. We also pick up the problems that don't sit neatly inside one function. These cut across business, product, tech and operations, and we drive them to closure with the owners. It's a high-trust team. We see the company's most important decisions early, and we're expected to handle that with discretion and sound judgement.",
-      "url_verified": true
+      "url_verified": false
     },
     {
       "id": "lv-meesho-f4e2e8e1-6863-4fe0-85fb-7840189cad3f",
@@ -531,9 +544,9 @@
       "company": "meesho",
       "location": "Bangalore, Karnataka",
       "first_seen": "2026-12-07 19:34:30",
-      "verification_status": "verified",
+      "verification_status": "closed_or_removed",
       "description": "About the Team Product Management in Meesho closely resembles our rocketship growth. Because we obsess over understanding customer behaviour, we’ve been able to carve out an e-commerce niche in Tier 2/3/4 towns in Bharat. Our business growth is testimony to a singular focus on how we think of ‘product’ for our unique customers - ones that have barely shopped online, but are now able to because of Meesho. Fun fact: Nearly 7% of India’s households shop with us. 😉 We are driven by a ‘user-first’ mindset. We have a strong bias for action. Above all, our team is driven by impact, not features. We drive ‘problem discovery’ & delivery - not only obsess over “what to build”, but execute with rigour to create impact. But there’s more – we love to have fun as much as we love to work hard. From movie buffs to sportspersons, we have a super cool team. So, if a game of badminton after a day of brainstorming at work sounds like something you would love to do, then join us! About the Role We are looking for a Product Manager I who is passionate about solving high-impact problems in a fast-paced start-up environment with a high degree of autonomy. This is inherently a cross-functional leadership role where you will work closely with teams such as software engineering, UX design, category management, marketing, operations, finance, etc. to bring a new product to life.",
-      "url_verified": true
+      "url_verified": false
     },
     {
       "id": "lv-meesho-5dca8c71-9993-438f-ad51-da3c7f4be692",
