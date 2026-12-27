@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-27T00:46:21.165315+00:00",
-  "verified_count": 90,
+  "updated": "2026-12-27T07:13:14.914075+00:00",
+  "verified_count": 89,
   "jobs": [
     {
       "id": "lv-meesho-e7f700a1-9d17-4cd5-ba42-1a6c3a8dbe3a",
@@ -310,9 +310,9 @@
       "company": "cred",
       "location": "delhi",
       "first_seen": "2026-12-08 19:31:28",
-      "verification_status": "verified",
+      "verification_status": "check_unavailable",
       "description": "Job Purpose: You will own and manage collections operations at a regional level for Prefr’s digital PL portfolio. You will be accountable for two key metrics within your region - delivering resolution targets across the buckets you manage and managing costs within set guardrails What you will do: Broader responsibilities: Train and coach the collections team for effective collections within the specified geography Drive your regional collections teams to deliver on collections targets Manage agencies to drive outcomes and ensure costs are managed within targets for your region Ensure your team and agencies are operating within Prefr’s code of conduct guidelines Functional responsibilities: Ensure adherence to collection processes within your region - timely account allocation within expected TAT, teams and agencies are working set hours and doing planned visits (# and on time) Ensure adherence to governance processes within your region - getting team to dispose visits on field app, take ownership of proper reporting of input and output metrics for your region, ensure team members and agencies are operating within code of conduct guidelines Lead the implementation of various collections strategies for your region across various buckets and within Call center & field Onboarding agencies as per Prefr’s SOP Managing agency relationships on an ongoing basis to ensure agencies are delivering outcomes and adhering to Prefr’s code of conduct guidelines Ensure your region is managed in a cost effective manner, be responsible for ensuring costs are within expected guardrails Ensure your region is managed in a well planned manner across holidays, one time events etc.",
-      "url_verified": true
+      "url_verified": false
     },
     {
       "id": "lv-meesho-7c026d69-35b8-47f9-81c6-0c548cd0c962",
