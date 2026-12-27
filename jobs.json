@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-27T19:45:33.695579+00:00",
-  "verified_count": 90,
+  "updated": "2026-12-27T23:51:49.339068+00:00",
+  "verified_count": 89,
   "jobs": [
     {
       "id": "lv-meesho-e7f700a1-9d17-4cd5-ba42-1a6c3a8dbe3a",
@@ -362,9 +362,9 @@
       "company": "meesho",
       "location": "Bangalore, Karnataka",
       "first_seen": "2026-12-07 19:34:37",
-      "verification_status": "verified",
+      "verification_status": "closed_or_removed",
       "description": "About the Team Our Human Resources team operates as a strategic partner to the business, focused on cultivating a high-performance culture where exceptional talent thrives. Our work is fundamentally guided by the DICE (Democratize Internet Commerce for Everyone) mission, which underpins our approach to all people strategies. Our core mandate centers on two critical pillars: driving world-class Talent Density and continuously elevating Employee Experience. We achieve this by relentlessly attracting, developing, and retaining the highest caliber of professionals, ensuring that every individual contributes significantly to our success. Concurrently, we are committed to shaping an unparalleled employee experience—one defined by transparent communication, meaningful development, and a deeply engaging, inclusive culture. As stewards of the company's most valuable asset—its people—we design, implement, and champion people strategies that directly translate into sustained business growth and a position as one of India’s most sought-after e-commerce destinations. About the Role As Talent Acquisition Trainee, you’ll work closely with the TA team and will help in handling the hiring process for our multiple vacancies. You’ll work on numbers, and get an idea of what a metrics-driven team looks like. You'll also support the team in preparing reports and dashboards.",
-      "url_verified": true
+      "url_verified": false
     },
     {
       "id": "lv-meesho-19954b1f-3bbc-44b6-b836-65c0f854953b",
