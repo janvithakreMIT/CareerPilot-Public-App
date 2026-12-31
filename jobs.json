@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-31T02:41:16.559211+00:00",
-  "verified_count": 92,
+  "updated": "2026-12-31T10:51:55.124203+00:00",
+  "verified_count": 91,
   "jobs": [
     {
       "id": "lv-meesho-3601cbe1-9945-4b56-bd38-be35dbe68ee2",
@@ -362,9 +362,9 @@
       "company": "meesho",
       "location": "Bangalore, Karnataka",
       "first_seen": "2026-12-07 19:34:37",
-      "verification_status": "verified",
+      "verification_status": "closed_or_removed",
       "description": "About the Team Meesho is on a mission to enable 100 million businesses to succeed online. With your help, we can go beyond! We’re making e-commerce accessible for tier-2+ markets who are new to e-commerce and have almost never transacted online before🤩 Our Design team is as diverse as our users. Today, the team comprises of 30 Designers – including Product and Visual Designers🙌 As a Visual Designer, you’ll be part of a team solving a unique problem, one that’s mostly untouched by other e-commerce players. But wait, there’s more! We’re individuals who are obsessed with our users. We empathize. We solve at grassroots levels. We’re breaking all the barriers -- be it language, literacy, culture, or technology💪 If you’re someone who wants to work at a place that creates massive impact, then join us! About the Role As a Senior Visual Designer, these skills you will bring to a team solving a unique problem, one that’s mostly untouched by other e-commerce players. We are making e-commerce accessible for Tier-2+ markets who are new to e-commerce and have rarely transacted online. A Visual Designer’s role involves a lot of creativity, quirkiness, and user understanding. As a Senior Visual Designer, you will ensure consistency and quality of visual communication across all our products by using and shaping our Design System. You will closely work with the Design team to understand our customers to create illustrations, iconography, micro-transitions, and animations that will help improve our product communication with our end users. In terms of execution, you’ll build, continually evolve and document Design Systems guidelines to support Designers and Engineers.",
-      "url_verified": true
+      "url_verified": false
     },
     {
       "id": "lv-meesho-7bb1de7e-8756-412b-8c71-0ba40863edc8",
